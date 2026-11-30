@@ -1,0 +1,14 @@
+{
+  "database": "chinese",
+  "server": "http://127.0.0.1:3001",
+  "module-path": "./spacetimedb",
+  "generate": [
+    {
+      "language": "typescript",
+      "out-dir": "./web/src/module_bindings"
+    }
+  ],
+  "dev": {
+    "run": "npm run dev --workspace web"
+  }
+}

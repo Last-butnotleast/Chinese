@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.spacetime/
+spacetime.local.json
+spacetimedb/.spacetime-module/
+spacetimedb/src/bundle.js
+spacetimedb/src/bundle.js.map
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+playwright-report/
+test-results/

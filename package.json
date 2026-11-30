@@ -1,0 +1,26 @@
+{
+  "name": "chinese",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.23.4 || ^24.22.1 || >=26.12.1"
+  },
+  "workspaces": ["web", "spacetimedb"],
+  "scripts": {
+    "start": "npm run dev",
+    "dev": "node scripts/dev.mjs",
+    "generate": "node scripts/spacetime.mjs generate",
+    "bindings": "npm run generate",
+    "bindings:check": "node scripts/spacetime.mjs check-bindings",
+    "check": "npm run typecheck --workspaces",
+    "build": "npm run build:module && npm run build:web",
+    "build:module": "npm run typecheck --workspace spacetimedb && node scripts/spacetime.mjs build",
+    "build:web": "npm run build --workspace web",
+    "test": "npm run test --workspace spacetimedb",
+    "test:e2e": "playwright test",
+    "verify": "npm run bindings:check && npm run build && npm test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}
