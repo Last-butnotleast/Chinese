@@ -1,6 +1,6 @@
 # Project layout
 
-The radical catalog is a read-only domain. SpacetimeDB seeds one table with the reference data, and the browser subscribes to it through generated bindings. The current card, chosen order, and reveal state belong to the learning route.
+The radical catalog is a read-only domain. SpacetimeDB seeds one table with the reference data, and the browser subscribes to it through generated bindings. The learning route owns the browsing and session state. A session keeps its selected cards and results in the browser until it ends.
 
 ## Database module
 
@@ -16,7 +16,7 @@ Keep domain rules independent of the database runtime. Put SpacetimeDB types, ta
 - `web/src/app/bootstrap/` initializes the connection and React providers.
 - `web/src/app/routes/` holds routes and their XState Store interaction state.
 - `web/src/domains/radicals/data/` subscribes to the catalog using generated bindings.
-- `web/src/domains/radicals/ui/` renders learning cards.
+- `web/src/domains/radicals/ui/` renders learning cards and the shared pronunciation control. The bundled audio and attribution are in `web/public/audio/radicals/`.
 - `web/src/infrastructure/` holds connection lifecycle code.
 - `tests/e2e/` exercises the browser and database together.
 

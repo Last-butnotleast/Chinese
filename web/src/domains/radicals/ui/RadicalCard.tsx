@@ -1,6 +1,7 @@
 import { Button } from '@ui-sdk/react/button';
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@ui-sdk/react/collapsible';
 import type { Radical } from '../data/radical-queries';
+import { RadicalAudioButton } from './RadicalAudioButton';
 
 type RadicalCardProps = {
   radical: Radical;
@@ -31,7 +32,7 @@ export function RadicalCard({
     >
       <header className="card-header">
         <p className="card-position" role="status">Karte {position} von {total}</p>
-        <span className="card-kind">Kangxi-Radikale</span>
+        <RadicalAudioButton radical={radical} />
       </header>
 
       <div className={revealed ? 'card-body answer-open' : 'card-body'}>

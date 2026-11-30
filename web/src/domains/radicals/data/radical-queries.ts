@@ -85,9 +85,8 @@ function useRadicalCatalog() {
   return catalog;
 }
 
-export function useRadicals(order: StudyOrder) {
-  const { rows, pending, error } = useRadicalCatalog();
-  const radicals = useMemo(() => [...rows].sort((left, right) => {
+export function sortRadicals(radicals: readonly Radical[], order: StudyOrder) {
+  return [...radicals].sort((left, right) => {
     const kangxiOrder = left.radicalIndex - right.radicalIndex;
 
     switch (order) {
@@ -98,7 +97,12 @@ export function useRadicals(order: StudyOrder) {
       case 'strokes':
         return left.strokeCount - right.strokeCount || kangxiOrder;
     }
-  }), [rows, order]);
+  });
+}
+
+export function useRadicals(order: StudyOrder) {
+  const { rows, pending, error } = useRadicalCatalog();
+  const radicals = useMemo(() => sortRadicals(rows, order), [rows, order]);
 
   return { radicals, pending, error };
 }

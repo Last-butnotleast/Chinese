@@ -1,0 +1,7 @@
+Mandarin pronunciation audio
+
+These MP3 clips were generated through OpenRouter with Gemini 3.8 Flash TTS
+(google/gemini-3.8-flash-tts) and the stock Kore voice.
+https://openrouter.ai/google/gemini-3.8-flash-tts
+
+Radical cards with the same Pinyin reading and tone share a clip.
