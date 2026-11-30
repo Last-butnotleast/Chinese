@@ -1,6 +1,6 @@
-# Working in this starter
+# Working on Chinese
 
-Read [README.md](README.md) for setup, project ports, and developer commands. Use the [layout guide](docs/layout.md) for framework boundaries and the [adaptation guide](docs/adapt-starter.md) when adding a domain or trimming the demo.
+Read [README.md](README.md) for setup, project ports, and developer commands. Use the [layout guide](docs/layout.md) for framework boundaries.
 
 - Keep business rules in each backend domain’s `domain/` directory. Put SpacetimeDB tables, reducers, views, and procedures in `spacetime/`. Register tables in `spacetimedb/src/schema.ts` and module exports in `spacetimedb/src/index.ts`.
 - Expose frontend domain APIs through `index.ts`. Keep data hooks in `data/`, UI in `ui/`, and route-owned interaction state in XState Store.

@@ -10,86 +10,15 @@ import {
   type Infer as __Infer,
 } from "spacetimedb";
 
-export const AcceptedConnections = __t.object("AcceptedConnections", {
-  id: __t.connectionId(),
-  member: __t.identity(),
-  issuer: __t.string(),
-  audience: __t.string(),
+export const Radicals = __t.object("Radicals", {
+  number: __t.u16(),
+  pinyin: __t.string(),
+  wadeGiles: __t.string(),
+  character: __t.string(),
+  variants: __t.array(__t.string()),
+  meaning: __t.string(),
+  radicalIndex: __t.u16(),
+  strokeCount: __t.u8(),
 });
-export type AcceptedConnections = __Infer<typeof AcceptedConnections>;
-
-export const DemoReminderDelivered = __t.object("DemoReminderDelivered", {
-  issueId: __t.u64(),
-});
-export type DemoReminderDelivered = __Infer<typeof DemoReminderDelivered>;
-
-export const IssueReminderSchedules = __t.object("IssueReminderSchedules", {
-  scheduledId: __t.u64(),
-  scheduledAt: __t.scheduleAt(),
-  reminderId: __t.string(),
-});
-export type IssueReminderSchedules = __Infer<typeof IssueReminderSchedules>;
-
-export const IssueReminders = __t.object("IssueReminders", {
-  id: __t.string(),
-  requester: __t.identity(),
-  issueId: __t.u64(),
-  scheduleId: __t.u64(),
-  dueAt: __t.timestamp(),
-  status: __t.string(),
-});
-export type IssueReminders = __Infer<typeof IssueReminders>;
-
-export const Issues = __t.object("Issues", {
-  id: __t.u64(),
-  projectId: __t.string(),
-  title: __t.string(),
-  description: __t.string(),
-  status: __t.string(),
-});
-export type Issues = __Infer<typeof Issues>;
-
-export const MyIssueReminder = __t.object("MyIssueReminder", {
-  issueId: __t.u64(),
-  dueAt: __t.timestamp(),
-  status: __t.string(),
-});
-export type MyIssueReminder = __Infer<typeof MyIssueReminder>;
-
-export const MyIssueReminders = __t.object("MyIssueReminders", {});
-export type MyIssueReminders = __Infer<typeof MyIssueReminders>;
-
-export const ProjectMembers = __t.object("ProjectMembers", {
-  id: __t.string(),
-  projectId: __t.string(),
-  member: __t.identity(),
-});
-export type ProjectMembers = __Infer<typeof ProjectMembers>;
-
-export const Projects = __t.object("Projects", {
-  id: __t.string(),
-  name: __t.string(),
-});
-export type Projects = __Infer<typeof Projects>;
-
-export const VisibleIssue = __t.object("VisibleIssue", {
-  id: __t.u64(),
-  projectId: __t.string(),
-  title: __t.string(),
-  description: __t.string(),
-  status: __t.string(),
-});
-export type VisibleIssue = __Infer<typeof VisibleIssue>;
-
-export const VisibleIssues = __t.object("VisibleIssues", {});
-export type VisibleIssues = __Infer<typeof VisibleIssues>;
-
-export const VisibleProject = __t.object("VisibleProject", {
-  id: __t.string(),
-  name: __t.string(),
-});
-export type VisibleProject = __Infer<typeof VisibleProject>;
-
-export const VisibleProjects = __t.object("VisibleProjects", {});
-export type VisibleProjects = __Infer<typeof VisibleProjects>;
+export type Radicals = __Infer<typeof Radicals>;
 

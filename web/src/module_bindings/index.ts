@@ -34,66 +34,35 @@ import {
 } from "spacetimedb";
 
 // Import all reducer arg schemas
-import CloseIssueReducer from "./close_issue_reducer";
-import CreateIssueReducer from "./create_issue_reducer";
-import CreateProjectReducer from "./create_project_reducer";
-import ReopenIssueReducer from "./reopen_issue_reducer";
 
 // Import all procedure arg schemas
-import * as ScheduleIssueReminderProcedure from "./schedule_issue_reminder_procedure";
 
 // Import all table schema definitions
-import DemoReminderDeliveredRow from "./demo_reminder_delivered_table";
-import MyIssueRemindersRow from "./my_issue_reminders_table";
-import VisibleIssuesRow from "./visible_issues_table";
-import VisibleProjectsRow from "./visible_projects_table";
+import RadicalsRow from "./radicals_table";
 
 /** Type-only namespace exports for generated type groups. */
 
 /** The schema information for all tables in this module. This is defined the same was as the tables would have been defined in the server. */
 const tablesSchema = __schema({
-  demoReminderDelivered: __table({
-    name: 'demo_reminder_delivered',
+  radicals: __table({
+    name: 'radicals',
     indexes: [
+      { accessor: 'number', name: 'radicals_number_idx_btree', algorithm: 'btree', columns: [
+        'number',
+      ] },
     ],
     constraints: [
+      { name: 'radicals_number_key', constraint: 'unique', columns: ['number'] },
     ],
-    event: true,
-  }, DemoReminderDeliveredRow),
-  myIssueReminders: __table({
-    name: 'my_issue_reminders',
-    indexes: [
-    ],
-    constraints: [
-    ],
-  }, MyIssueRemindersRow),
-  visibleIssues: __table({
-    name: 'visible_issues',
-    indexes: [
-    ],
-    constraints: [
-    ],
-  }, VisibleIssuesRow),
-  visibleProjects: __table({
-    name: 'visible_projects',
-    indexes: [
-    ],
-    constraints: [
-    ],
-  }, VisibleProjectsRow),
+  }, RadicalsRow),
 });
 
 /** The schema information for all reducers in this module. This is defined the same way as the reducers would have been defined in the server, except the body of the reducer is omitted in code generation. */
 const reducersSchema = __reducers(
-  __reducerSchema("close_issue", CloseIssueReducer),
-  __reducerSchema("create_issue", CreateIssueReducer),
-  __reducerSchema("create_project", CreateProjectReducer),
-  __reducerSchema("reopen_issue", ReopenIssueReducer),
 );
 
 /** The schema information for all procedures in this module. This is defined the same way as the procedures would have been defined in the server. */
 const proceduresSchema = __procedures(
-  __procedureSchema("schedule_issue_reminder", ScheduleIssueReminderProcedure.params, ScheduleIssueReminderProcedure.returnType),
 );
 
 /** The remote SpacetimeDB module schema, both runtime and type information. */

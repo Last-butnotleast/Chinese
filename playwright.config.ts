@@ -15,11 +15,10 @@ export default defineConfig({
     timeout: 60_000,
     gracefulShutdown: { signal: 'SIGTERM', timeout: 5_000 },
     env: {
-      SPACETIME_DATABASE: 'spacetime-starter-test',
+      SPACETIME_DATABASE: 'chinese-radicals-test',
       SPACETIME_DATA_DIR: resolve('.spacetime', 'test', String(Date.now()), 'data'),
       SPACETIME_DEV_PORT: String(databasePort),
       VITE_PORT: String(webPort),
-      VITE_AUTH_MODE: 'dev',
     },
   },
 });

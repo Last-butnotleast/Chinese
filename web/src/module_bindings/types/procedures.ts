@@ -6,8 +6,5 @@
 import { type Infer as __Infer } from "spacetimedb";
 
 // Import all procedure arg schemas
-import * as ScheduleIssueReminderProcedure from "../schedule_issue_reminder_procedure";
 
-export type ScheduleIssueReminderArgs = __Infer<typeof ScheduleIssueReminderProcedure.params>;
-export type ScheduleIssueReminderResult = __Infer<typeof ScheduleIssueReminderProcedure.returnType>;
 

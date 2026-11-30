@@ -1,33 +1,23 @@
+import { Button } from '@ui-sdk/react/button';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider } from '@tanstack/react-router';
-import { SpacetimeDBProvider } from 'spacetimedb/tanstack';
-import { createTrackerRouter } from '../routing/create-tracker-router';
-import { createAuthSession } from '../../infrastructure/auth/session';
+import { SpacetimeDBProvider } from 'spacetimedb/react';
+import { createLearningRouter } from '../routing/create-learning-router';
 import { createSpacetimeRuntime } from '../../infrastructure/spacetime/runtime';
 import '../styles.css';
 
-export async function mountApp(container: HTMLElement) {
+export function mountApp(container: HTMLElement) {
   const root = createRoot(container);
 
-  root.render(
-    <main className="startup">
-      <p role="status">Starting Issue Tracker…</p>
-    </main>,
-  );
-
   try {
-    const session = await createAuthSession();
-    const { connectionBuilder, queryClient, connectionRecovery } = createSpacetimeRuntime(session);
-    const router = createTrackerRouter(session, connectionRecovery);
+    const { connectionBuilder, connectionRecovery } = createSpacetimeRuntime();
+    const router = createLearningRouter(connectionRecovery);
 
     root.render(
       <StrictMode>
         <SpacetimeDBProvider connectionBuilder={connectionBuilder}>
-          <QueryClientProvider client={queryClient}>
-            <RouterProvider router={router} />
-          </QueryClientProvider>
+          <RouterProvider router={router} />
         </SpacetimeDBProvider>
       </StrictMode>,
     );
@@ -35,11 +25,11 @@ export async function mountApp(container: HTMLElement) {
     root.render(
       <main className="startup">
         <section className="startup-card">
-          <h1>Issue Tracker could not start</h1>
-          <p role="alert">{error instanceof Error ? error.message : 'Session initialization failed.'}</p>
-          <button type="button" className="button button-primary" onClick={() => window.location.reload()}>
-            Retry
-          </button>
+          <h1>Die App konnte nicht gestartet werden</h1>
+          <p role="alert">{error instanceof Error ? error.message : 'Die Verbindung konnte nicht vorbereitet werden.'}</p>
+          <Button className="button button-accent" onClick={() => window.location.reload()}>
+            Erneut versuchen
+          </Button>
         </section>
       </main>,
     );

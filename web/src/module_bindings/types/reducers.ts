@@ -6,13 +6,5 @@
 import { type Infer as __Infer } from "spacetimedb";
 
 // Import all reducer arg schemas
-import CloseIssueReducer from "../close_issue_reducer";
-import CreateIssueReducer from "../create_issue_reducer";
-import CreateProjectReducer from "../create_project_reducer";
-import ReopenIssueReducer from "../reopen_issue_reducer";
 
-export type CloseIssueParams = __Infer<typeof CloseIssueReducer>;
-export type CreateIssueParams = __Infer<typeof CreateIssueReducer>;
-export type CreateProjectParams = __Infer<typeof CreateProjectReducer>;
-export type ReopenIssueParams = __Infer<typeof ReopenIssueReducer>;
 
