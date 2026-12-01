@@ -1,40 +1,36 @@
 import { createStore } from '@xstate/store-react';
-import type { Radical, StudyOrder } from '../../../domains/radicals';
 
 export type SessionMode = 'all' | 'range' | 'random';
 
-export type SessionConfiguration = {
-  order: StudyOrder;
+export type SessionScope = {
   mode: SessionMode;
   from: number;
   to: number;
   count: number | null;
 };
 
+type SessionConfiguration<Order> = SessionScope & {
+  order: Order | null;
+};
+
 export type SessionResult = {
   correct: boolean;
 };
 
-export type SessionState = {
+type SessionState<Card, Order> = {
   phase: 'setup' | 'answering' | 'feedback' | 'finished';
-  configuration: SessionConfiguration;
-  deck: readonly Radical[];
+  configuration: SessionConfiguration<Order>;
+  deck: readonly Card[];
   index: number;
   answer: string;
   results: readonly SessionResult[];
-};
-
-const meaningAliases: Partial<Record<number, readonly string[]>> = {
-  14: ['Bedeckung'],
-  80: ['nicht'],
-  161: ['Morgen'],
 };
 
 function isPosition(value: number | null, catalogSize: number): value is number {
   return value !== null && Number.isInteger(value) && value >= 1 && value <= catalogSize;
 }
 
-export function sessionSize({ mode, from, to, count }: SessionConfiguration, catalogSize: number) {
+export function sessionSize({ mode, from, to, count }: SessionScope, catalogSize: number) {
   switch (mode) {
     case 'all':
       return catalogSize;
@@ -47,27 +43,23 @@ export function sessionSize({ mode, from, to, count }: SessionConfiguration, cat
   }
 }
 
-function createDeck(radicals: readonly Radical[], configuration: SessionConfiguration) {
-  const size = sessionSize(configuration, radicals.length);
+function createDeck<Card>(cards: readonly Card[], scope: SessionScope) {
+  const size = sessionSize(scope, cards.length);
   if (size === 0) return [];
 
-  if (configuration.mode === 'all') return [...radicals];
-  if (configuration.mode === 'range') return radicals.slice(configuration.from - 1, configuration.to);
+  if (scope.mode === 'all') return [...cards];
+  if (scope.mode === 'range') return cards.slice(scope.from - 1, scope.to);
 
-  const deck: Radical[] = [];
-  for (const [index, radical] of radicals.entries()) {
+  const deck: Card[] = [];
+  for (const [index, card] of cards.entries()) {
     const needed = size - deck.length;
     if (needed === 0) break;
 
     // Sample without replacement while retaining the selected sort order.
-    const remaining = radicals.length - index;
-    if (Math.random() * remaining < needed) deck.push(radical);
+    const remaining = cards.length - index;
+    if (Math.random() * remaining < needed) deck.push(card);
   }
   return deck;
-}
-
-function normalizeAnswer(answer: string) {
-  return answer.normalize('NFC').trim().replace(/\s+/gu, ' ').toLocaleLowerCase('de');
 }
 
 export function sessionProgress(results: readonly SessionResult[]) {
@@ -75,8 +67,12 @@ export function sessionProgress(results: readonly SessionResult[]) {
   return { answered: results.length, correct, wrong: results.length - correct };
 }
 
-export function createSessionStore(initialOrder: StudyOrder, catalogSize: number) {
-  const initialState: SessionState = {
+export function createSessionStore<Card, Order>(
+  initialOrder: Order | null,
+  catalogSize: number,
+  acceptsAnswer: (card: Card, answer: string) => boolean,
+) {
+  const initialState: SessionState<Card, Order> = {
     phase: 'setup',
     configuration: {
       order: initialOrder,
@@ -94,7 +90,7 @@ export function createSessionStore(initialOrder: StudyOrder, catalogSize: number
   return createStore({
     context: initialState,
     on: {
-      chooseOrder: (context, event: { order: StudyOrder }) => context.phase === 'setup'
+      chooseOrder: (context, event: { order: Order }) => context.phase === 'setup'
         ? { ...context, configuration: { ...context.configuration, order: event.order } }
         : context,
       chooseMode: (context, event: { mode: SessionMode }) => context.phase === 'setup'
@@ -106,29 +102,28 @@ export function createSessionStore(initialOrder: StudyOrder, catalogSize: number
       setCount: (context, event: { count: number | null }) => context.phase === 'setup'
         ? { ...context, configuration: { ...context.configuration, count: event.count } }
         : context,
-      start: (context, { radicals }: { radicals: readonly Radical[] }): SessionState => {
+      start: (context, { cards }: { cards: readonly Card[] }): SessionState<Card, Order> => {
         if (context.phase !== 'setup') return context;
-        const deck = createDeck(radicals, context.configuration);
+        const deck = createDeck(cards, context.configuration);
         return deck.length > 0 ? { ...context, phase: 'answering', deck } : context;
       },
       setAnswer: (context, event: { answer: string }) => context.phase === 'answering'
         ? { ...context, answer: event.answer }
         : context,
-      submitAnswer: (context): SessionState => {
+      submitAnswer: (context): SessionState<Card, Order> => {
         if (context.phase !== 'answering') return context;
-        const radical = context.deck[context.index];
-        const answer = normalizeAnswer(context.answer);
-        if (!answer || !radical) return context;
+        const card = context.deck[context.index];
+        const answer = context.answer.trim();
+        if (!answer || card === undefined) return context;
 
-        const meanings = [radical.meaning, ...(meaningAliases[radical.radicalIndex] ?? [])];
-        const correct = meanings.some((meaning) => normalizeAnswer(meaning) === answer);
+        const correct = acceptsAnswer(card, answer);
         return {
           ...context,
           phase: 'feedback',
           results: [...context.results, { correct }],
         };
       },
-      next: (context): SessionState => {
+      next: (context): SessionState<Card, Order> => {
         if (context.phase !== 'feedback') return context;
         const index = context.index + 1;
         if (index === context.deck.length) return { ...context, phase: 'finished' };

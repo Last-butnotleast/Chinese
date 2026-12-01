@@ -1,5 +1,4 @@
 import { Button } from '@ui-sdk/react/button';
-import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@ui-sdk/react/collapsible';
 import type { Radical } from '../data/radical-queries';
 import { RadicalAudioButton } from './RadicalAudioButton';
 
@@ -7,8 +6,6 @@ type RadicalCardProps = {
   radical: Radical;
   position: number;
   total: number;
-  revealed: boolean;
-  onRevealChange: (revealed: boolean) => void;
   onPrevious: () => void;
   onNext: () => void;
 };
@@ -17,29 +14,21 @@ export function RadicalCard({
   radical,
   position,
   total,
-  revealed,
-  onRevealChange,
   onPrevious,
   onNext,
 }: RadicalCardProps) {
   return (
-    <Collapsible
-      render={<article />}
-      className="learning-card"
-      aria-label="Lernkarte"
-      open={revealed}
-      onOpenChange={onRevealChange}
-    >
+    <article className="learning-card" aria-label="Lernkarte">
       <header className="card-header">
         <p className="card-position" role="status">Karte {position} von {total}</p>
         <RadicalAudioButton radical={radical} />
       </header>
 
-      <div className={revealed ? 'card-body answer-open' : 'card-body'}>
+      <div className="card-body">
         <p className="radical-character" lang="zh-Hant" data-testid="radical-character">
           {radical.character}
         </p>
-        <CollapsiblePanel className="card-answer">
+        <div className="card-answer">
           <h2>{radical.meaning}</h2>
           <dl className="radical-details">
             <div>
@@ -65,20 +54,17 @@ export function RadicalCard({
               </div>
             )}
           </dl>
-        </CollapsiblePanel>
+        </div>
       </div>
 
       <footer className="card-actions">
         <Button className="button button-outline" disabled={position === 1} onClick={onPrevious}>
           Zurück
         </Button>
-        <CollapsibleTrigger className="button button-accent answer-button">
-          {revealed ? 'Antwort verbergen' : 'Antwort zeigen'}
-        </CollapsibleTrigger>
         <Button className="button button-outline" onClick={onNext}>
           {position === total ? 'Durchgang beenden' : 'Weiter'}
         </Button>
       </footer>
-    </Collapsible>
+    </article>
   );
 }

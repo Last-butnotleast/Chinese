@@ -1,26 +1,44 @@
 import { Button } from '@ui-sdk/react/button';
 import { useSelector } from '@xstate/store-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { sortRadicals, type Radical, type StudyOrder } from '../../../domains/radicals';
-import { SessionCard, SessionProgress } from './SessionCard';
+import { SessionCard, SessionProgress, type SessionCardContent } from './SessionCard';
 import { SessionSetup } from './SessionSetup';
+import { StudyOptions, type StudyOption } from './StudyOptions';
 import { createSessionStore, sessionProgress } from './session.store';
 
-type LearningSessionProps = {
-  initialOrder: StudyOrder;
-  radicals: readonly Radical[];
+type LearningSessionProps<Card, Order extends string> = {
+  cards: readonly Card[];
+  describeCard: (card: Card) => SessionCardContent;
+  acceptsAnswer: (card: Card, answer: string) => boolean;
+  ordering?: {
+    initial: Order;
+    options: readonly StudyOption<Order>[];
+    sort: (cards: readonly Card[], order: Order) => readonly Card[];
+  };
+  answerLabel?: string;
+  solutionPrefix?: string;
   notice?: ReactNode;
   onExit: () => void;
 };
 
-export function LearningSession({ initialOrder, radicals, notice, onExit }: LearningSessionProps) {
-  const [session] = useState(() => createSessionStore(initialOrder, radicals.length));
+export function LearningSession<Card, Order extends string>({
+  cards,
+  describeCard,
+  acceptsAnswer,
+  ordering,
+  answerLabel = 'Deutsche Bedeutung',
+  solutionPrefix = 'Die Bedeutung lautet',
+  notice,
+  onExit,
+}: LearningSessionProps<Card, Order>) {
+  const [session] = useState(() => createSessionStore(ordering?.initial ?? null, cards.length, acceptsAnswer));
   const { phase, configuration, deck, index, answer, results } = useSelector(session, (snapshot) => snapshot.context);
   const heading = useRef<HTMLHeadingElement>(null);
   const isSetup = phase === 'setup';
   const isFinished = phase === 'finished';
   const title = isSetup ? 'Lernsession einrichten' : isFinished ? 'Lernsession abgeschlossen' : 'Lernsession';
-  const radical = deck[index];
+  const card = deck[index];
+  const { order } = configuration;
   const progress = sessionProgress(results);
 
   useEffect(() => {
@@ -38,13 +56,20 @@ export function LearningSession({ initialOrder, radicals, notice, onExit }: Lear
       {notice && <div className="session-notice">{notice}</div>}
       {isSetup ? (
         <SessionSetup
-          configuration={configuration}
-          catalogSize={radicals.length}
-          onOrderChange={(order) => session.trigger.chooseOrder({ order })}
+          scope={configuration}
+          catalogSize={cards.length}
+          orderControl={ordering && order !== null && (
+            <StudyOptions
+              label="Reihenfolge"
+              options={ordering.options}
+              value={order}
+              onChange={(value) => session.trigger.chooseOrder({ order: value })}
+            />
+          )}
           onModeChange={(mode) => session.trigger.chooseMode({ mode })}
           onRangeChange={(from, to) => session.trigger.setRange({ from, to })}
           onCountChange={(count) => session.trigger.setCount({ count })}
-          onStart={() => session.trigger.start({ radicals: sortRadicals(radicals, configuration.order) })}
+          onStart={() => session.trigger.start({ cards: ordering && order !== null ? ordering.sort(cards, order) : cards })}
         />
       ) : isFinished ? (
         <div className="learning-card session-summary">
@@ -53,11 +78,13 @@ export function LearningSession({ initialOrder, radicals, notice, onExit }: Lear
             Neue Lernsession
           </Button>
         </div>
-      ) : radical && (
+      ) : card !== undefined && (
         <div className="learning-layout">
           <SessionProgress total={deck.length} {...progress} />
           <SessionCard
-            radical={radical}
+            card={describeCard(card)}
+            answerLabel={answerLabel}
+            solutionPrefix={solutionPrefix}
             position={index + 1}
             total={deck.length}
             answer={answer}

@@ -2,7 +2,7 @@ import { Radio, RadioGroup, RadioIndicator } from '@ui-sdk/react/radio';
 import { useId } from 'react';
 import type { StudyOrder } from '../../../domains/radicals';
 
-type StudyOption<Value> = { value: Value; label: string };
+export type StudyOption<Value> = { value: Value; label: string };
 
 export const studyOrderOptions: readonly StudyOption<StudyOrder>[] = [
   { value: 'meaning', label: 'Deutsche Bedeutung' },

@@ -1,0 +1,8 @@
+Mandarin pronunciation audio for the numbers 1 to 100
+
+Each MP3 contains the complete number spoken as a single utterance.
+The clips were generated through OpenRouter with Gemini 3.8 Flash TTS
+(google/gemini-3.8-flash-tts) and the stock Kore voice.
+https://openrouter.ai/google/gemini-3.8-flash-tts
+
+Leading and trailing pauses were shortened and levels balanced for the app.

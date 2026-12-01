@@ -2,9 +2,9 @@ import { Button } from '@ui-sdk/react/button';
 import { Field, FieldLabel } from '@ui-sdk/react/field';
 import { Input } from '@ui-sdk/react/input';
 import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack } from '@ui-sdk/react/slider';
-import type { StudyOrder } from '../../../domains/radicals';
-import { sessionSize, type SessionConfiguration, type SessionMode } from './session.store';
-import { StudyOptions, studyOrderOptions } from './StudyOptions';
+import type { ReactNode } from 'react';
+import { sessionSize, type SessionMode, type SessionScope } from './session.store';
+import { StudyOptions } from './StudyOptions';
 
 const modes: readonly { value: SessionMode; label: string }[] = [
   { value: 'all', label: 'Alle' },
@@ -13,9 +13,9 @@ const modes: readonly { value: SessionMode; label: string }[] = [
 ];
 
 type SessionSetupProps = {
-  configuration: SessionConfiguration;
+  scope: SessionScope;
   catalogSize: number;
-  onOrderChange: (order: StudyOrder) => void;
+  orderControl?: ReactNode;
   onModeChange: (mode: SessionMode) => void;
   onRangeChange: (from: number, to: number) => void;
   onCountChange: (count: number | null) => void;
@@ -23,16 +23,16 @@ type SessionSetupProps = {
 };
 
 export function SessionSetup({
-  configuration,
+  scope,
   catalogSize,
-  onOrderChange,
+  orderControl,
   onModeChange,
   onRangeChange,
   onCountChange,
   onStart,
 }: SessionSetupProps) {
-  const { order, mode, from, to, count } = configuration;
-  const total = sessionSize(configuration, catalogSize);
+  const { mode, from, to, count } = scope;
+  const total = sessionSize(scope, catalogSize);
   const bound = Math.max(1, catalogSize);
 
   return (
@@ -43,8 +43,8 @@ export function SessionSetup({
         if (total > 0) onStart();
       }}
     >
-      <div className="session-setup-grid">
-        <StudyOptions label="Reihenfolge" options={studyOrderOptions} value={order} onChange={onOrderChange} />
+      <div className={orderControl ? 'session-setup-grid' : 'session-setup-grid session-setup-grid-single'}>
+        {orderControl}
         <StudyOptions label="Umfang" options={modes} value={mode} onChange={onModeChange} />
       </div>
 

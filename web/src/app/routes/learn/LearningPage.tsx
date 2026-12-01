@@ -2,7 +2,13 @@ import { getRouteApi } from '@tanstack/react-router';
 import { Button } from '@ui-sdk/react/button';
 import { useSelector } from '@xstate/store-react';
 import { useState } from 'react';
-import { RadicalCard, useRadicals } from '../../../domains/radicals';
+import {
+  isRadicalAnswer,
+  RadicalAudioButton,
+  RadicalCard,
+  sortRadicals,
+  useRadicals,
+} from '../../../domains/radicals';
 import { ConnectionRecoveryNotice } from './ConnectionRecoveryNotice';
 import { LearningSession } from './LearningSession';
 import { StudyOptions, studyOrderOptions } from './StudyOptions';
@@ -13,7 +19,7 @@ const route = getRouteApi('/');
 export function LearningPage() {
   const { connectionRecovery } = route.useRouteContext();
   const [learning] = useState(createLearningStore);
-  const { order, index, revealed, sessionOpen } = useSelector(learning, (snapshot) => snapshot.context);
+  const { order, index, sessionOpen } = useSelector(learning, (snapshot) => snapshot.context);
   const connectionProblem = useSelector(connectionRecovery.store, (snapshot) => snapshot.context.problem);
   const { radicals, pending, error } = useRadicals(order);
   const radical = radicals[index];
@@ -26,20 +32,19 @@ export function LearningPage() {
 
   return (
     <>
-      <header className="site-header">
-        <div className="site-header-inner">
-          <span className="brand">
-            <span className="brand-mark" lang="zh-Hans" aria-hidden="true">中</span>
-            Chinesisch
-          </span>
-        </div>
-      </header>
-
       <main className="learning-page">
         {sessionOpen ? (
           <LearningSession
-            initialOrder={order}
-            radicals={radicals}
+            cards={radicals}
+            ordering={{ initial: order, options: studyOrderOptions, sort: sortRadicals }}
+            describeCard={(card) => ({
+              id: card.radicalIndex,
+              character: card.character,
+              solution: card.meaning,
+              audio: <RadicalAudioButton radical={card} />,
+              testId: 'radical-character',
+            })}
+            acceptsAnswer={isRadicalAnswer}
             notice={notice}
             onExit={() => learning.trigger.closeSession()}
           />
@@ -72,8 +77,6 @@ export function LearningPage() {
                     radical={radical}
                     position={index + 1}
                     total={radicals.length}
-                    revealed={revealed}
-                    onRevealChange={(value) => learning.trigger.setAnswer({ revealed: value })}
                     onPrevious={() => learning.trigger.previous()}
                     onNext={() => learning.trigger.next({ total: radicals.length })}
                   />

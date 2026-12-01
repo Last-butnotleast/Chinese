@@ -47,6 +47,9 @@ input {
 .site-header-inner {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
   min-height: 4.25rem;
   max-width: calc(var(--page-width) + 2 * var(--page-gutter));
   margin-inline: auto;
@@ -71,6 +74,37 @@ input {
   background: var(--accent);
   font-family: var(--han-font);
   font-size: 1.05rem;
+}
+
+.lesson-nav {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.lesson-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.45rem;
+  color: #dce5dd;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.lesson-link:hover,
+.lesson-link[aria-current="page"] {
+  background: #2a433b;
+  color: #fff;
+}
+
+.lesson-link[aria-current="page"] {
+  border-color: #587168;
+}
+
+.lesson-link:focus-visible {
+  outline-color: #fff;
 }
 
 .learning-page {
@@ -115,6 +149,15 @@ input {
   align-items: start;
   grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
   gap: clamp(1.5rem, 5vw, 3.8rem);
+}
+
+.learning-layout-single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 46rem;
+}
+
+.numbers-page {
+  --card-glyph-size: clamp(3rem, 8vw, 5.75rem);
 }
 
 .study-orders {
@@ -217,11 +260,8 @@ input {
 .card-body {
   display: grid;
   align-items: center;
-  min-height: 19.5rem;
-}
-
-.card-body.answer-open {
   grid-template-columns: minmax(10rem, 0.9fr) minmax(0, 1.1fr);
+  min-height: 19.5rem;
 }
 
 .radical-character {
@@ -230,7 +270,7 @@ input {
   padding: 1rem 0.25rem;
   text-align: center;
   font-family: var(--han-font);
-  font-size: clamp(6.75rem, 13vw, 10.5rem);
+  font-size: var(--card-glyph-size, clamp(6.75rem, 13vw, 10.5rem));
   font-weight: 500;
   line-height: 1.35;
 }
@@ -276,19 +316,12 @@ input {
 }
 
 .card-actions {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
   border-top: 1px solid var(--line);
   gap: 0.65rem;
-}
-
-.card-actions > :first-child {
-  justify-self: start;
-}
-
-.card-actions > :last-child {
-  justify-self: end;
 }
 
 .button {
@@ -396,6 +429,15 @@ input {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem clamp(1rem, 5vw, 3rem);
+}
+
+.session-setup-grid-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.session-setup-grid-single .study-orders {
+  display: flex;
+  flex-wrap: wrap;
 }
 
 .session-setup-detail,
@@ -539,7 +581,7 @@ input {
   padding-block: 0;
 }
 
-.radical-audio {
+.pronunciation-control {
   display: grid;
   justify-items: end;
   gap: 0.35rem;
@@ -609,16 +651,13 @@ input {
   }
 
   .card-body {
+    grid-template-columns: minmax(0, 1fr);
     min-height: 15rem;
   }
 
-  .card-body.answer-open {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .answer-open .radical-character {
+  .card-body .radical-character {
     padding: 0.5rem 0;
-    font-size: 5.5rem;
+    font-size: var(--card-glyph-size, 5.5rem);
   }
 
   .card-answer {
@@ -626,13 +665,5 @@ input {
     padding-inline: 0;
     border-top: 1px solid var(--line);
     border-inline-start: 0;
-  }
-
-  .card-actions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .card-actions .answer-button {
-    grid-area: 1 / 1 / 2 / -1;
   }
 }

@@ -2,8 +2,7 @@ import { Button } from '@ui-sdk/react/button';
 import { Field, FieldLabel } from '@ui-sdk/react/field';
 import { Input } from '@ui-sdk/react/input';
 import { Progress, ProgressIndicator, ProgressTrack } from '@ui-sdk/react/progress';
-import { useEffect, useRef } from 'react';
-import { RadicalAudioButton, type Radical } from '../../../domains/radicals';
+import { useEffect, useRef, type ReactNode } from 'react';
 import type { SessionResult } from './session.store';
 
 type SessionProgressProps = {
@@ -39,8 +38,18 @@ export function SessionProgress({ total, answered, correct, wrong }: SessionProg
   );
 }
 
+export type SessionCardContent = {
+  id: number;
+  character: string;
+  solution: ReactNode;
+  audio?: ReactNode;
+  testId: string;
+};
+
 type SessionCardProps = {
-  radical: Radical;
+  card: SessionCardContent;
+  answerLabel: string;
+  solutionPrefix: string;
   position: number;
   total: number;
   answer: string;
@@ -51,7 +60,9 @@ type SessionCardProps = {
 };
 
 export function SessionCard({
-  radical,
+  card,
+  answerLabel,
+  solutionPrefix,
   position,
   total,
   answer,
@@ -60,13 +71,14 @@ export function SessionCard({
   onSubmit,
   onNext,
 }: SessionCardProps) {
+  const { id, character, solution, audio, testId } = card;
   const answerInput = useRef<HTMLInputElement>(null);
   const nextButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (result) nextButton.current?.focus();
     else answerInput.current?.focus();
-  }, [radical.radicalIndex, result]);
+  }, [id, result]);
 
   return (
     <article className="learning-card session-card" aria-label="Lernkarte">
@@ -74,10 +86,14 @@ export function SessionCard({
         <p className="card-position">Karte {position} von {total}</p>
       </header>
       <div className="session-card-prompt">
-        <p className="radical-character" lang="zh-Hant" data-testid="radical-character">
-          {radical.character}
+        <p
+          className="radical-character"
+          lang="zh-Hant"
+          data-testid={testId}
+        >
+          {character}
         </p>
-        <RadicalAudioButton radical={radical} />
+        {audio}
       </div>
 
       {result ? (
@@ -86,7 +102,7 @@ export function SessionCard({
             <p className={result.correct ? 'session-result-correct' : 'session-result-wrong'}>
               {result.correct ? 'Richtig!' : 'Nicht richtig'}
             </p>
-            <p>Die Bedeutung lautet <strong>{radical.meaning}</strong>.</p>
+            <p>{solutionPrefix} <strong>{solution}</strong>.</p>
           </div>
           <Button className="button button-accent" ref={nextButton} onClick={onNext}>
             {position === total ? 'Session abschließen' : 'Weiter'}
@@ -101,7 +117,7 @@ export function SessionCard({
           }}
         >
           <Field className="session-field">
-            <FieldLabel>Deutsche Bedeutung</FieldLabel>
+            <FieldLabel>{answerLabel}</FieldLabel>
             <Input
               ref={answerInput}
               className="session-input"
