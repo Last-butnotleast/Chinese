@@ -1,16 +1,24 @@
 :root {
   font-family: Inter, "Segoe UI", system-ui, sans-serif;
-  color: #172a26;
-  background: #f0f3ef;
   font-synthesis: none;
-  --ink: #172a26;
-  --muted: #4a6058;
-  --surface: #fcfdfb;
-  --line: #cdd9d0;
-  --accent: #a13d2a;
-  --accent-hover: #82311f;
-  --page-width: 64rem;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--page);
+  --page: #f7f5f0;
+  --surface: #fffdf9;
+  --surface-muted: #f3efe7;
+  --ink: #231e1a;
+  --muted: #685f55;
+  --line: #e5dfd5;
+  --line-strong: #cfc5b9;
+  --accent: #9c3e2e;
+  --accent-hover: #823123;
+  --accent-soft: #f6e8e1;
+  --success: #326344;
+  --page-width: 58rem;
+  --session-width: 46rem;
   --page-gutter: clamp(1rem, 4vw, 2rem);
+  --card-inset: clamp(0.9rem, 3.2vw, 1.65rem);
   --han-font: "Noto Serif CJK TC", "Songti TC", "PMingLiU", "Noto Sans CJK TC", serif;
 }
 
@@ -38,160 +46,97 @@ input {
   outline-offset: 3px;
 }
 
-.site-header {
-  color: #fff;
-  background: var(--ink);
-  border-bottom: 1px solid #293d37;
+.learning-heading h1[tabindex="-1"]:focus-visible,
+.card-completion h2[tabindex="-1"]:focus-visible {
+  outline: none;
 }
 
-.site-header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.4rem 1rem;
-  min-height: 4.25rem;
-  max-width: calc(var(--page-width) + 2 * var(--page-gutter));
-  margin-inline: auto;
-  padding: 0.5rem var(--page-gutter);
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-size: 0.95rem;
-  font-weight: 650;
-  letter-spacing: 0.025em;
-}
-
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 1.9rem;
-  height: 1.9rem;
-  border-radius: 0.3rem;
-  background: var(--accent);
-  font-family: var(--han-font);
-  font-size: 1.05rem;
-}
-
-.lesson-nav {
-  display: flex;
-  gap: 0.35rem;
-}
-
-.lesson-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0.45rem 0.75rem;
-  border: 1px solid transparent;
-  border-radius: 0.45rem;
-  color: #dce5dd;
-  font-weight: 650;
-  text-decoration: none;
-}
-
-.lesson-link:hover,
-.lesson-link[aria-current="page"] {
-  background: #2a433b;
-  color: #fff;
-}
-
-.lesson-link[aria-current="page"] {
-  border-color: #587168;
-}
-
-.lesson-link:focus-visible {
-  outline-color: #fff;
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .learning-page {
   max-width: calc(var(--page-width) + 2 * var(--page-gutter));
   margin-inline: auto;
-  padding: clamp(2.2rem, 6vw, 4.4rem) var(--page-gutter) 3rem;
-}
-
-.learning-footer {
-  max-width: calc(var(--page-width) + 2 * var(--page-gutter));
-  margin-inline: auto;
-  padding: 0 var(--page-gutter) 1.5rem;
-  font-size: 0.875rem;
-}
-
-.learning-footer a {
-  color: var(--muted);
+  padding-inline: var(--page-gutter);
+  padding-block: clamp(1.9rem, 5vw, 3.7rem) 2.5rem;
 }
 
 .learning-heading {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: clamp(1.7rem, 4vw, 2.8rem);
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.25rem;
+  margin-bottom: clamp(1.25rem, 3.6vw, 2.15rem);
 }
 
 .learning-heading h1 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.3rem, 5vw, 4.15rem);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
+  font-size: clamp(2.05rem, 5vw, 3.4rem);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
 }
 
 .learning-heading .button {
   flex: none;
 }
 
-.learning-layout {
+.browse-layout,
+.learning-stage,
+.session-layout {
   display: grid;
-  align-items: start;
-  grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
-  gap: clamp(1.5rem, 5vw, 3.8rem);
+  min-width: 0;
 }
 
-.learning-layout-single {
-  grid-template-columns: minmax(0, 1fr);
-  max-width: 46rem;
+.browse-layout {
+  gap: 0.9rem;
+}
+
+.learning-stage,
+.session-layout {
+  gap: 1rem;
 }
 
 .numbers-page {
-  --card-glyph-size: clamp(3rem, 8vw, 5.75rem);
+  --card-glyph-size: clamp(3rem, 7.5vw, 6.05rem);
 }
 
 .study-orders {
-  display: grid;
-  gap: 0.45rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
 }
 
 .study-order-label {
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.55rem;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 650;
 }
 
 .study-order {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  min-height: 2.85rem;
-  padding: 0.6rem 0.75rem;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.65rem;
   border: 1px solid transparent;
-  border-radius: 0.45rem;
+  border-radius: 0.625rem;
   color: var(--muted);
   background: transparent;
+  font-size: 0.875rem;
   text-align: start;
   cursor: pointer;
 }
 
 .study-order:hover {
-  background: #e7ede7;
+  background: var(--surface-muted);
 }
 
 .study-order[data-checked] {
-  border-color: #aabdb0;
+  border-color: var(--line);
   color: var(--ink);
   background: var(--surface);
   font-weight: 650;
@@ -212,92 +157,109 @@ input {
 }
 
 .study-order-indicator {
-  width: 0.5rem;
-  height: 0.5rem;
+  width: 0.45rem;
+  height: 0.45rem;
   border-radius: 50%;
   background: var(--accent);
 }
 
-.learning-stage {
+.card-browser {
+  --card-rail-width: clamp(2.75rem, 8vw, 4.25rem);
   display: grid;
-  gap: 1rem;
-  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) var(--card-rail-width);
+  align-items: center;
+  gap: clamp(0.45rem, 1.6vw, 1rem);
 }
 
 .learning-card,
 .notice,
 .startup-card {
+  min-width: 0;
   border: 1px solid var(--line);
-  border-radius: 0.7rem;
+  border-radius: 1.05rem;
   background: var(--surface);
 }
 
 .learning-card {
-  box-shadow: 0 0.75rem 1.75rem rgb(23 42 38 / 6%);
+  box-shadow: 0 0.75rem 2rem rgb(50 39 27 / 5%);
 }
 
 .card-header,
 .card-actions,
-.card-answer {
-  padding: 1.05rem clamp(1rem, 4vw, 1.55rem);
+.card-body {
+  padding-inline: var(--card-inset);
 }
 
 .card-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.35rem 1rem;
-  border-bottom: 1px solid var(--line);
+  gap: 0.5rem 1rem;
+  padding-block: 1.05rem 0.85rem;
   font-size: 0.875rem;
 }
 
 .card-position {
-  font-weight: 650;
+  color: var(--muted);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
 .card-body {
   display: grid;
   align-items: center;
-  grid-template-columns: minmax(10rem, 0.9fr) minmax(0, 1.1fr);
-  min-height: 19.5rem;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(1rem, 4vw, 2.9rem);
+  padding-block-end: var(--card-inset);
+}
+
+.card-glyph,
+.session-card-prompt {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.65rem;
+  min-width: 0;
+  min-height: clamp(13.5rem, 27vw, 18.5rem);
+  padding: 1.15rem 0.5rem;
+  border-radius: 0.8rem;
+  background: var(--surface-muted);
 }
 
 .radical-character {
-  display: grid;
-  place-items: center;
-  padding: 1rem 0.25rem;
+  max-width: 100%;
+  color: var(--ink);
   text-align: center;
   font-family: var(--han-font);
-  font-size: var(--card-glyph-size, clamp(6.75rem, 13vw, 10.5rem));
+  font-size: var(--card-glyph-size, clamp(5.5rem, 14vw, 9.5rem));
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
 .card-answer {
-  margin-block: 1.35rem;
-  border-inline-start: 1px solid var(--line);
+  min-width: 0;
+  padding-block: 0.5rem;
 }
 
 .card-answer h2 {
   overflow-wrap: anywhere;
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 600;
-  line-height: 1.2;
-  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-size: clamp(1.65rem, 3.7vw, 2.7rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
 }
 
 .radical-details {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.7rem 0.8rem;
-  margin: 1rem 0 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1rem;
+  margin: clamp(1rem, 2.5vw, 1.55rem) 0 0;
 }
 
 .radical-details dt {
   color: var(--muted);
   font-size: 0.875rem;
+  overflow-wrap: anywhere;
 }
 
 .radical-details dd {
@@ -306,6 +268,7 @@ input {
   overflow-wrap: anywhere;
 }
 
+.number-card-word,
 .radical-variants {
   grid-column: 1 / -1;
 }
@@ -322,13 +285,14 @@ input {
   align-items: center;
   border-top: 1px solid var(--line);
   gap: 0.65rem;
+  padding-block: 0.85rem;
 }
 
 .button {
   min-height: 2.75rem;
-  padding: 0.55rem 0.85rem;
+  padding: 0.55rem 0.9rem;
   border: 1px solid transparent;
-  border-radius: 0.4rem;
+  border-radius: 0.65rem;
   font-weight: 650;
   line-height: 1.25;
   cursor: pointer;
@@ -337,11 +301,21 @@ input {
 .button-outline {
   color: var(--ink);
   background: transparent;
-  border-color: #afc0b4;
+  border-color: var(--line-strong);
 }
 
 .button-outline:hover:not(:disabled) {
-  background: #e8eee8;
+  background: var(--surface-muted);
+}
+
+.card-glyph .button-outline,
+.session-card-prompt .button-outline {
+  background: var(--surface);
+}
+
+.card-glyph .button-outline:hover:not(:disabled),
+.session-card-prompt .button-outline:hover:not(:disabled) {
+  background: var(--accent-soft);
 }
 
 .button:disabled {
@@ -366,15 +340,17 @@ input {
   justify-items: center;
   align-content: center;
   gap: 1rem;
-  min-height: 19.5rem;
+  min-height: 17rem;
   padding: 2rem 1rem;
   text-align: center;
 }
 
-.card-completion h2 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.75rem, 4vw, 2.4rem);
-  font-weight: 500;
+.card-completion h2,
+.startup-card h1 {
+  font-size: clamp(1.65rem, 4vw, 2.4rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
 }
 
 .notice,
@@ -408,13 +384,17 @@ input {
   max-width: 36rem;
 }
 
-.session-notice {
-  margin-bottom: 1rem;
+.session-heading,
+.session-notice,
+.session-setup,
+.session-layout,
+.session-summary {
+  max-width: var(--session-width);
+  margin-inline: auto;
 }
 
-.session-setup,
-.session-summary {
-  max-width: 44rem;
+.session-notice {
+  margin-bottom: 1rem;
 }
 
 .session-setup-grid,
@@ -422,41 +402,39 @@ input {
 .session-setup-footer,
 .session-card-footer,
 .session-summary {
-  padding: clamp(1rem, 4vw, 1.55rem);
+  padding: var(--card-inset);
 }
 
 .session-setup-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem clamp(1rem, 5vw, 3rem);
+  gap: 1rem clamp(1rem, 4vw, 2.5rem);
 }
 
 .session-setup-grid-single {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.session-setup-grid-single .study-orders {
-  display: flex;
-  flex-wrap: wrap;
+.session-setup-grid:not(.session-setup-grid-single) .study-orders {
+  display: grid;
 }
 
 .session-setup-detail,
-.session-setup-footer,
-.session-card-footer {
+.session-setup-footer {
   border-top: 1px solid var(--line);
 }
 
-.session-setup-footer,
-.session-summary {
+.session-setup-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.7rem;
 }
 
 .session-count {
   color: var(--muted);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -483,9 +461,9 @@ input {
 
 .session-range-track,
 .session-progress-track {
-  height: 0.375rem;
-  border-radius: 0.25rem;
-  background: #dce5dd;
+  height: 0.35rem;
+  border-radius: 999px;
+  background: var(--line);
 }
 
 .session-range-indicator {
@@ -514,16 +492,16 @@ input {
 .session-field label {
   color: var(--muted);
   font-weight: 650;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 .session-input {
   width: 100%;
   min-height: 2.75rem;
   padding: 0.55rem 0.75rem;
-  border: 1px solid #afc0b4;
-  border-radius: 0.4rem;
-  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.65rem;
+  background: var(--surface);
   color: var(--ink);
 }
 
@@ -538,23 +516,26 @@ input {
 
 .session-progress {
   display: grid;
-  gap: 0.9rem;
-  padding: 1rem;
-  border: 1px solid var(--line);
-  border-radius: 0.7rem;
-  background: var(--surface);
+  grid-template-columns: minmax(5rem, 1fr) max-content;
+  align-items: center;
+  gap: 0.65rem 1.1rem;
+  padding-inline: 0.15rem;
+}
+
+.session-progress-meter {
+  min-width: 0;
 }
 
 .session-progress-indicator {
   height: 100%;
   border-radius: inherit;
-  background: #427350;
+  background: var(--accent);
 }
 
 .session-scores {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem 1rem;
+  gap: 0.65rem clamp(0.8rem, 3vw, 1.3rem);
   margin: 0;
   font-variant-numeric: tabular-nums;
 }
@@ -565,33 +546,45 @@ input {
 }
 
 .session-scores dd {
-  margin: 0.2rem 0 0;
+  margin: 0.15rem 0 0;
   font-weight: 650;
-  font-size: 1.125rem;
+  font-size: 1.05rem;
 }
 
 .session-card-prompt {
-  display: grid;
-  justify-items: center;
-  gap: 0.3rem;
-  padding: 0.5rem 1rem 1.1rem;
-}
-
-.session-card-prompt .radical-character {
-  padding-block: 0;
+  margin-inline: var(--card-inset);
 }
 
 .pronunciation-control {
   display: grid;
-  justify-items: end;
+  justify-items: center;
   gap: 0.35rem;
+  text-align: center;
+}
+
+.pronunciation-control p {
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
 .session-card-footer {
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content;
-  gap: 1rem;
+  gap: 0.9rem 1rem;
   align-items: end;
+}
+
+.session-card-response {
+  display: grid;
+  align-items: end;
+  min-width: 0;
+  min-height: 4.5rem;
+}
+
+.session-card-action {
+  width: 11.25rem;
+  max-width: 100%;
+  justify-self: end;
 }
 
 .session-feedback {
@@ -606,64 +599,204 @@ input {
 }
 
 .session-result-correct {
-  color: #295e39;
+  color: var(--success);
 }
 
 .session-result-wrong {
   color: var(--accent);
 }
 
+.session-summary {
+  display: grid;
+  gap: 1.5rem;
+}
+
 .session-summary .session-progress {
-  flex: 1 1 14rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.35rem;
   padding: 0;
-  border: 0;
+}
+
+.session-summary .session-scores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.session-summary .session-scores dd {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  letter-spacing: -0.03em;
+}
+
+.session-summary > .button {
+  justify-self: end;
 }
 
 @media (max-width: 46rem) {
-  .learning-layout {
-    grid-template-columns: minmax(0, 1fr);
+  .app-shell {
+    --mobile-browse-width: 34rem;
+    --mobile-rail-height: 2.75rem;
+    --mobile-rail-margin: max(0.75rem, calc(env(safe-area-inset-bottom, 0px) + 0.5rem));
+    --mobile-rail-reserve: calc(var(--mobile-rail-height) + var(--mobile-rail-margin) + 0.75rem);
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
   }
 
-  .study-orders {
-    display: flex;
-    flex-wrap: wrap;
+  .app-shell > .learning-page {
+    width: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding-block: 0.65rem max(0.7rem, env(safe-area-inset-bottom));
   }
 
-  .study-order {
-    gap: 0.4rem;
-    padding-inline: 0.55rem;
+  .app-shell > .learning-page.browse-page {
+    padding-block-end: var(--mobile-rail-reserve);
+    scroll-padding-block-end: var(--mobile-rail-reserve);
   }
-}
 
-@media (max-width: 35rem) {
+  .learning-heading,
+  .browse-layout {
+    max-width: var(--mobile-browse-width);
+    margin-inline: auto;
+  }
+
   .learning-heading {
-    flex-direction: column;
-    align-items: flex-start;
+    gap: 0.45rem 0.7rem;
+    margin-bottom: 0.65rem;
   }
 
-  .session-setup-grid,
-  .session-card-footer {
+  .learning-heading h1 {
+    font-size: clamp(1.5rem, 5vw, 2.3rem);
+  }
+
+  .learning-heading .button {
+    padding-inline: 0.65rem;
+    font-size: 0.875rem;
+  }
+
+  .browse-layout {
+    gap: 0.45rem;
+  }
+
+  .card-browser {
     grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
   }
 
-  .session-card-footer .button {
-    justify-self: start;
+  .card-browser > .card-wheel {
+    position: fixed;
+    z-index: 1;
+    inset-inline: max(var(--page-gutter), calc((100% - var(--mobile-browse-width)) / 2));
+    inset-block-end: var(--mobile-rail-margin);
+    inline-size: auto;
+  }
+
+  .card-header {
+    padding-block: 0.65rem 0.5rem;
   }
 
   .card-body {
     grid-template-columns: minmax(0, 1fr);
-    min-height: 15rem;
+    gap: 0.55rem;
+    padding-block-end: 0.6rem;
   }
 
-  .card-body .radical-character {
-    padding: 0.5rem 0;
-    font-size: var(--card-glyph-size, 5.5rem);
+  .card-glyph {
+    padding: 0.55rem;
+    gap: 0.35rem;
+  }
+
+  .card-glyph,
+  .session-card-prompt {
+    min-height: 7.5rem;
+    min-height: clamp(7.5rem, 17dvh, 11.5rem);
   }
 
   .card-answer {
-    margin: 0 1rem;
-    padding-inline: 0;
-    border-top: 1px solid var(--line);
-    border-inline-start: 0;
+    padding-block: 0.1rem;
+  }
+
+  .card-answer h2 {
+    text-align: center;
+    font-size: clamp(1.35rem, 5vw, 1.8rem);
+  }
+
+  .radical-details {
+    gap: 0.5rem 0.85rem;
+    margin-block-start: 0.65rem;
+  }
+
+  .card-actions {
+    padding-block: 0.5rem;
+  }
+
+  .radical-character {
+    font-size: var(--card-glyph-size, 4rem);
+    font-size: var(--card-glyph-size, clamp(3.75rem, 11dvh, 6rem));
+  }
+}
+
+@media (max-width: 35rem) {
+  .session-setup-grid,
+  .session-progress,
+  .session-card-footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .session-setup-grid:not(.session-setup-grid-single) .study-orders {
+    display: flex;
+  }
+
+  .session-card-response {
+    min-height: 5.2rem;
+  }
+}
+
+@media (max-width: 46rem) and (max-height: 40rem) {
+  .app-shell > .learning-page {
+    padding-block: 0.45rem max(0.45rem, env(safe-area-inset-bottom));
+  }
+
+  .learning-heading {
+    margin-bottom: 0.4rem;
+  }
+
+  .browse-layout {
+    gap: 0.35rem;
+  }
+
+  .card-header {
+    padding-block: 0.5rem 0.35rem;
+  }
+
+  .card-body {
+    gap: 0.4rem;
+    padding-block-end: 0.45rem;
+  }
+
+  .card-glyph {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    gap: 0.6rem;
+  }
+
+  .numbers-page .card-glyph .radical-character {
+    font-size: clamp(2.6rem, 7.5vw, 4.25rem);
+  }
+
+  .radical-details {
+    gap: 0.4rem 0.8rem;
+    margin-block-start: 0.5rem;
+  }
+
+  .card-actions {
+    padding-block: 0.35rem;
   }
 }

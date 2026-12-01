@@ -18,7 +18,7 @@ Keep domain rules independent of the database runtime. Put SpacetimeDB types, ta
 - `web/src/domains/radicals/data/` subscribes to the catalog using generated bindings.
 - `web/src/domains/radicals/ui/` renders radical cards. Their audio and attribution are in `web/public/audio/radicals/`.
 - `web/src/domains/numbers/` defines the numbers catalog, checks number answers, and renders the cards. Their audio and attribution are in `web/public/audio/numbers/`.
-- `web/src/shared/ui/` holds the pronunciation control used by both lessons.
+- `web/src/shared/ui/` holds the pronunciation control and the card wheel used by both lessons.
 - `web/src/infrastructure/` holds connection lifecycle code.
 - `tests/e2e/` exercises the browser and database together.
 

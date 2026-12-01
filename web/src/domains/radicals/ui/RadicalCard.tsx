@@ -21,13 +21,15 @@ export function RadicalCard({
     <article className="learning-card" aria-label="Lernkarte">
       <header className="card-header">
         <p className="card-position" role="status">Karte {position} von {total}</p>
-        <RadicalAudioButton radical={radical} />
       </header>
 
       <div className="card-body">
-        <p className="radical-character" lang="zh-Hant" data-testid="radical-character">
-          {radical.character}
-        </p>
+        <div className="card-glyph">
+          <p className="radical-character" lang="zh-Hant" data-testid="radical-character">
+            {radical.character}
+          </p>
+          <RadicalAudioButton radical={radical} />
+        </div>
         <div className="card-answer">
           <h2>{radical.meaning}</h2>
           <dl className="radical-details">

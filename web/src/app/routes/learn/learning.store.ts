@@ -18,6 +18,10 @@ export function createLearningStore() {
       }),
       openSession: (context) => ({ ...context, sessionOpen: true }),
       closeSession: (context) => ({ ...context, sessionOpen: false }),
+      selectCard: (context, event: { index: number; total: number }) => ({
+        ...context,
+        index: Math.max(0, Math.min(event.index, event.total - 1)),
+      }),
       next: (context, event: { total: number }) => ({
         ...context,
         index: Math.min(context.index + 1, event.total),

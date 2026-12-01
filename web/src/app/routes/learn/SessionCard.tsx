@@ -15,7 +15,13 @@ type SessionProgressProps = {
 export function SessionProgress({ total, answered, correct, wrong }: SessionProgressProps) {
   return (
     <section className="session-progress" aria-label="Fortschritt">
-      <Progress value={answered} max={total} aria-label="Bearbeitete Karten" aria-valuetext={`${answered} von ${total}`}>
+      <Progress
+        className="session-progress-meter"
+        value={answered}
+        max={total}
+        aria-label="Bearbeitete Karten"
+        aria-valuetext={`${answered} von ${total}`}
+      >
         <ProgressTrack className="session-progress-track">
           <ProgressIndicator className="session-progress-indicator" />
         </ProgressTrack>
@@ -73,10 +79,11 @@ export function SessionCard({
 }: SessionCardProps) {
   const { id, character, solution, audio, testId } = card;
   const answerInput = useRef<HTMLInputElement>(null);
-  const nextButton = useRef<HTMLButtonElement>(null);
+  const actionButton = useRef<HTMLButtonElement>(null);
+  const nextLabel = position === total ? 'Session abschließen' : 'Weiter';
 
   useEffect(() => {
-    if (result) nextButton.current?.focus();
+    if (result) actionButton.current?.focus();
     else answerInput.current?.focus();
   }, [id, result]);
 
@@ -96,41 +103,46 @@ export function SessionCard({
         {audio}
       </div>
 
-      {result ? (
-        <div className="session-card-footer session-card-feedback">
-          <div className="session-feedback" role="status">
-            <p className={result.correct ? 'session-result-correct' : 'session-result-wrong'}>
-              {result.correct ? 'Richtig!' : 'Nicht richtig'}
-            </p>
-            <p>{solutionPrefix} <strong>{solution}</strong>.</p>
-          </div>
-          <Button className="button button-accent" ref={nextButton} onClick={onNext}>
-            {position === total ? 'Session abschließen' : 'Weiter'}
-          </Button>
+      <form
+        className="session-card-footer"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (result) onNext();
+          else onSubmit();
+        }}
+      >
+        <div className="session-card-response">
+          {result ? (
+            <div className="session-feedback" role="status">
+              <p className={result.correct ? 'session-result-correct' : 'session-result-wrong'}>
+                {result.correct ? 'Richtig!' : 'Nicht richtig'}
+              </p>
+              <p>{solutionPrefix} <strong>{solution}</strong>.</p>
+            </div>
+          ) : (
+            <Field className="session-field">
+              <FieldLabel>{answerLabel}</FieldLabel>
+              <Input
+                ref={answerInput}
+                className="session-input"
+                type="text"
+                autoComplete="off"
+                value={answer}
+                onValueChange={onAnswerChange}
+                spellCheck={false}
+              />
+            </Field>
+          )}
         </div>
-      ) : (
-        <form
-          className="session-card-footer session-answer"
-          onSubmit={(event) => {
-            event.preventDefault();
-            onSubmit();
-          }}
+        <Button
+          className="button button-accent session-card-action"
+          ref={actionButton}
+          type="submit"
+          disabled={!result && !answer.trim()}
         >
-          <Field className="session-field">
-            <FieldLabel>{answerLabel}</FieldLabel>
-            <Input
-              ref={answerInput}
-              className="session-input"
-              type="text"
-              autoComplete="off"
-              value={answer}
-              onValueChange={onAnswerChange}
-              spellCheck={false}
-            />
-          </Field>
-          <Button className="button button-accent" type="submit" disabled={!answer.trim()}>Prüfen</Button>
-        </form>
-      )}
+          {result ? nextLabel : 'Prüfen'}
+        </Button>
+      </form>
     </article>
   );
 }

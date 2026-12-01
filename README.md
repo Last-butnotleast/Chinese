@@ -4,6 +4,8 @@ Deutschsprachige Lernkarten für die 214 Kangxi-Radikale und die Zahlen von 1 bi
 
 Die drei Radikalsortierungen sind an *Von Null Ahnung zu etwas Chinesisch* angelehnt. Der [Radikalkatalog](spacetimedb/src/domains/radicals/domain/catalog.ts) verwendet die Kangxi-Nummerierung. Die beiden alphabetischen Reihenfolgen richten sich nach den Pinyin-Lesungen und deutschen Bedeutungen des App-Katalogs. Die Zahlen werden aufsteigend gezeigt. Der Stand eines Durchgangs gilt für die geöffnete Seite.
 
+Im Menü wählst du die Lektion oder startest eine Lernsession. Mit dem Wahlrad wechselst du die Karte. Auf schmalen Displays sitzt das Rad waagerecht am unteren Bildschirmrand, auf breiten Displays seitlich neben der Karte. Das gewählte Zeichen rastet mittig ein und erscheint groß auf der Karte. Du kannst ziehen, wischen oder die Pfeiltasten verwenden. Mit dem Mausrad wechselst du in einzelnen Rastschritten.
+
 ## Lernsession
 
 Übe alle Karten einer Lektion, einen Bereich mit beiden gewählten Grenzen oder eine feste Anzahl zufällig gezogener Karten. Bei Radikalen gibst du die deutsche Bedeutung ein. Bei Zahlen kannst du mit Ziffern oder dem deutschen Zahlwort antworten. Nach jeder Antwort siehst du die Lösung und den Stand der bearbeiteten, richtigen und falschen Karten.

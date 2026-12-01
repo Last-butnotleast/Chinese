@@ -15,13 +15,15 @@ export function NumberCard({ entry, position, total, onPrevious, onNext }: Numbe
     <article className="learning-card" aria-label="Lernkarte">
       <header className="card-header">
         <p className="card-position" role="status">Karte {position} von {total}</p>
-        <NumberAudioButton number={entry.number} />
       </header>
 
       <div className="card-body">
-        <p className="radical-character" lang="zh-Hans" data-testid="number-character">
-          {entry.character}
-        </p>
+        <div className="card-glyph">
+          <p className="radical-character" lang="zh-Hans" data-testid="number-character">
+            {entry.character}
+          </p>
+          <NumberAudioButton number={entry.number} />
+        </div>
         <div className="card-answer">
           <h2>{entry.number}</h2>
           <dl className="radical-details">
@@ -33,7 +35,7 @@ export function NumberCard({ entry, position, total, onPrevious, onNext }: Numbe
               <dt>Wade-Giles</dt>
               <dd lang="zh-Latn">{entry.wadeGiles}</dd>
             </div>
-            <div>
+            <div className="number-card-word">
               <dt>Deutsch</dt>
               <dd>{entry.german}</dd>
             </div>
@@ -45,7 +47,7 @@ export function NumberCard({ entry, position, total, onPrevious, onNext }: Numbe
         <Button className="button button-outline" disabled={position === 1} onClick={onPrevious}>
           Zurück
         </Button>
-        <Button className="button button-accent" onClick={onNext}>
+        <Button className="button button-outline" onClick={onNext}>
           {position === total ? 'Durchgang beenden' : 'Weiter'}
         </Button>
       </footer>

@@ -47,7 +47,7 @@ export function LearningSession<Card, Order extends string>({
 
   return (
     <>
-      <div className="learning-heading">
+      <div className="learning-heading session-heading">
         <h1 ref={heading} tabIndex={-1}>{title}</h1>
         <Button className="button button-outline" onClick={onExit}>
           Zurück zu den Lernkarten
@@ -79,7 +79,7 @@ export function LearningSession<Card, Order extends string>({
           </Button>
         </div>
       ) : card !== undefined && (
-        <div className="learning-layout">
+        <div className="session-layout">
           <SessionProgress total={deck.length} {...progress} />
           <SessionCard
             card={describeCard(card)}

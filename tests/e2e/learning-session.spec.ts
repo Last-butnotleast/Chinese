@@ -1,10 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import { radicalCatalog } from '../../spacetimedb/src/domains/radicals/domain/catalog';
+import { startLessonSetup } from './lesson-controls';
 
 async function openSessionSetup(page: Page) {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Lernsession starten' }).click();
-  await expect(page.getByRole('heading', { name: 'Lernsession einrichten' })).toBeVisible();
+  await startLessonSetup(page);
 }
 
 async function submitMeaning(page: Page, meaning: string) {
@@ -115,7 +115,7 @@ test('plays the bundled Mandarin audio on a learning card and in a session', asy
     page.locator('audio').evaluate((element: HTMLAudioElement) => element.duration),
   ).toBeGreaterThan(0);
 
-  await page.getByRole('button', { name: 'Lernsession starten' }).click();
+  await startLessonSetup(page);
   await page.getByRole('radio', { name: 'Deutsche Bedeutung', exact: true }).click();
   await page.getByRole('button', { name: 'Session starten', exact: true }).click();
   await expect(page.getByTestId('radical-character')).toHaveText('冖');

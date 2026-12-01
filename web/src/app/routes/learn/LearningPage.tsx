@@ -1,7 +1,7 @@
 import { getRouteApi } from '@tanstack/react-router';
 import { Button } from '@ui-sdk/react/button';
 import { useSelector } from '@xstate/store-react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   isRadicalAnswer,
   RadicalAudioButton,
@@ -9,9 +9,12 @@ import {
   sortRadicals,
   useRadicals,
 } from '../../../domains/radicals';
+import { CardWheel } from '../../../shared/ui/CardWheel';
+import { LessonLayout } from '../../routing/LessonLayout';
+import { BrowseOrderSelect } from './BrowseOrderSelect';
 import { ConnectionRecoveryNotice } from './ConnectionRecoveryNotice';
 import { LearningSession } from './LearningSession';
-import { StudyOptions, studyOrderOptions } from './StudyOptions';
+import { studyOrderOptions } from './StudyOptions';
 import { createLearningStore } from './learning.store';
 
 const route = getRouteApi('/');
@@ -22,6 +25,7 @@ export function LearningPage() {
   const { order, index, sessionOpen } = useSelector(learning, (snapshot) => snapshot.context);
   const connectionProblem = useSelector(connectionRecovery.store, (snapshot) => snapshot.context.problem);
   const { radicals, pending, error } = useRadicals(order);
+  const characters = useMemo(() => radicals.map((entry) => entry.character), [radicals]);
   const radical = radicals[index];
   const notice = connectionProblem && (
     <ConnectionRecoveryNotice
@@ -31,8 +35,11 @@ export function LearningPage() {
   );
 
   return (
-    <>
-      <main className="learning-page">
+    <LessonLayout
+      onStartSession={sessionOpen ? undefined : () => learning.trigger.openSession()}
+      startSessionDisabled={radicals.length === 0}
+    >
+      <main className={sessionOpen ? 'learning-page' : 'learning-page browse-page'}>
         {sessionOpen ? (
           <LearningSession
             cards={radicals}
@@ -52,19 +59,10 @@ export function LearningPage() {
           <>
             <div className="learning-heading">
               <h1>Radikale lernen</h1>
-              <Button
-                className="button button-outline"
-                disabled={radicals.length === 0}
-                onClick={() => learning.trigger.openSession()}
-              >
-                Lernsession starten
-              </Button>
             </div>
 
-            <div className="learning-layout">
-              <StudyOptions
-                label="Reihenfolge"
-                options={studyOrderOptions}
+            <div className="browse-layout">
+              <BrowseOrderSelect
                 value={order}
                 onChange={(value) => learning.trigger.chooseOrder({ order: value })}
               />
@@ -73,13 +71,25 @@ export function LearningPage() {
                 {notice}
 
                 {radical && (
-                  <RadicalCard
-                    radical={radical}
-                    position={index + 1}
-                    total={radicals.length}
-                    onPrevious={() => learning.trigger.previous()}
-                    onNext={() => learning.trigger.next({ total: radicals.length })}
-                  />
+                  <div className="card-browser">
+                    <RadicalCard
+                      radical={radical}
+                      position={index + 1}
+                      total={radicals.length}
+                      onPrevious={() => learning.trigger.previous()}
+                      onNext={() => learning.trigger.next({ total: radicals.length })}
+                    />
+                    <CardWheel
+                      characters={characters}
+                      index={index}
+                      onSelect={(nextIndex) => learning.trigger.selectCard({
+                        index: nextIndex,
+                        total: radicals.length,
+                      })}
+                      lang="zh-Hant"
+                      label="Radikal wählen"
+                    />
+                  </div>
                 )}
                 {radicals.length > 0 && !radical && (
                   <section className="learning-card card-completion" aria-labelledby="completion-heading">
@@ -112,11 +122,6 @@ export function LearningPage() {
           </>
         )}
       </main>
-      <footer className="learning-footer">
-        <a href={`${import.meta.env.BASE_URL}audio/radicals/ATTRIBUTION.txt`} target="_blank" rel="noopener">
-          Audioquelle
-        </a>
-      </footer>
-    </>
+    </LessonLayout>
   );
 }
