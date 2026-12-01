@@ -1,0 +1,12 @@
+Mandarin example-sentence audio for the ten Chengyu in the lesson
+
+Each MP3 contains the full example sentence for the matching Chengyu ID in
+web/src/domains/chengyu/data/chengyu-catalog.ts.
+
+The clips were generated through OpenRouter with Gemini 3.8 Flash TTS
+(google/gemini-3.8-flash-tts) and the stock Kore voice.
+https://openrouter.ai/google/gemini-3.8-flash-tts
+
+The readings use natural Standard Mandarin at a clear conversational pace.
+Leading and trailing pauses were shortened, speech levels were balanced,
+and the pauses within the sentences were preserved.

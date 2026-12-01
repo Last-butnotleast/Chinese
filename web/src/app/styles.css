@@ -103,6 +103,18 @@ input {
   --card-glyph-size: clamp(3rem, 7.5vw, 6.05rem);
 }
 
+.chengyu-page {
+  --card-glyph-size: clamp(2.5rem, 5.2vw, 4.5rem);
+}
+
+.chengyu-page .radical-character {
+  white-space: nowrap;
+}
+
+.chengyu-page .card-wheel[data-orientation="horizontal"] {
+  --card-wheel-step: 4.15rem;
+}
+
 .study-orders {
   display: flex;
   flex-wrap: wrap;
@@ -276,6 +288,191 @@ input {
 .radical-variants dd {
   font-family: var(--han-font);
   font-size: 1.35rem;
+}
+
+.chengyu-idiom,
+.chengyu-example,
+.chengyu-history {
+  margin-inline: var(--card-inset);
+  line-height: 1.5;
+}
+
+.chengyu-idiom,
+.chengyu-example {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.chengyu-idiom {
+  padding-block-end: 1rem;
+}
+
+.chengyu-idiom .card-glyph {
+  min-height: 0;
+  padding-block: clamp(0.75rem, 2.1vw, 1.35rem);
+}
+
+.chengyu-meaning {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.chengyu-meaning h2 {
+  font-size: clamp(1.15rem, 3.25vw, 1.65rem);
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.chengyu-reading-label {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.chengyu-example {
+  padding-block: 0.95rem 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.chengyu-example-context {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.chengyu-example-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.45rem 0.65rem;
+}
+
+.chengyu-example h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.chengyu-example-chinese {
+  font-family: var(--han-font);
+  font-size: clamp(1.2rem, 4.5vw, 1.65rem);
+  line-height: 1.4;
+}
+
+.chengyu-example-translation,
+.chengyu-example-translation dd {
+  margin: 0;
+}
+
+.chengyu-example-translation dd {
+  margin-block-start: 0.15rem;
+}
+
+.chengyu-decoding {
+  container: chengyu-decoding / inline-size;
+}
+
+.chengyu-decoding-list {
+  display: grid;
+  grid-template-columns: 4.8rem repeat(var(--decoding-columns, 2), minmax(0, 1fr));
+  gap: 0.15rem 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chengyu-decoding-word {
+  display: grid;
+  grid-row: span 4;
+  grid-column: span var(--decoding-word-span, 1);
+  grid-template: subgrid / subgrid;
+  padding-block: 0.4rem 0.55rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.chengyu-decoding-word dl {
+  display: grid;
+  grid-area: 1 / 1 / -1 / -1;
+  grid-template: subgrid / subgrid;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.chengyu-decoding-word dl > div {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+}
+
+.chengyu-decoding-word dt {
+  position: var(--decoding-label-position, absolute);
+  inline-size: var(--decoding-label-width, 1px);
+  overflow: hidden;
+  clip-path: var(--decoding-label-clip, inset(50%));
+  color: var(--muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.chengyu-decoding-word dd {
+  grid-column: -2 / -1;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.chengyu-decoding-hanzi dd {
+  font-family: var(--han-font);
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.chengyu-decoding-gloss dd {
+  font-weight: 600;
+}
+
+/* A word spans all four reading rows. The first word also shows the row labels. */
+@container chengyu-decoding (width < 30rem) {
+  .chengyu-decoding-word:nth-child(2n + 1) {
+    --decoding-word-span: 2;
+    --decoding-label-position: static;
+    --decoding-label-width: auto;
+    --decoding-label-clip: none;
+  }
+}
+
+@container chengyu-decoding (width >= 30rem) {
+  .chengyu-decoding-list {
+    --decoding-columns: 4;
+  }
+
+  .chengyu-decoding-word:nth-child(4n + 1) {
+    --decoding-word-span: 2;
+    --decoding-label-position: static;
+    --decoding-label-width: auto;
+    --decoding-label-clip: none;
+  }
+}
+
+.chengyu-history {
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.chengyu-history-panel {
+  margin-top: 0.75rem;
+}
+
+.chengyu-history-panel > * + * {
+  margin-top: 0.4rem;
+}
+
+.chengyu-history-panel a {
+  display: inline-block;
+  color: var(--ink);
+  text-underline-offset: 0.18em;
 }
 
 .card-actions {
@@ -553,6 +750,30 @@ input {
 
 .session-card-prompt {
   margin-inline: var(--card-inset);
+}
+
+.session-choice-prompt {
+  min-height: clamp(8rem, 16vw, 12rem);
+  padding: clamp(0.9rem, 3vw, 1.7rem);
+}
+
+.session-choice-situation {
+  max-width: 34rem;
+  font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+  line-height: 1.45;
+}
+
+.session-choice-situation:focus-visible {
+  outline: none;
+}
+
+.chengyu-page .session-card-footer {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.chengyu-page .session-card-response .study-order {
+  font-family: var(--han-font);
+  font-size: 1.15rem;
 }
 
 .pronunciation-control {

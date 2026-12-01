@@ -1,0 +1,113 @@
+.decoding-flow {
+  display: grid;
+  gap: 0.75rem;
+  min-inline-size: 0;
+}
+
+.decoding-flow-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.decoding-flow-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 2.75rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.65rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.decoding-flow-toggle:hover {
+  background: var(--surface-muted);
+}
+
+.decoding-flow-toggle[data-pressed] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
+.decoding-flow-toggle-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.decoding-flow-toggle[data-pressed] .decoding-flow-toggle-mark::after {
+  content: '';
+  inline-size: 0.32rem;
+  block-size: 0.53rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-0.05rem) rotate(45deg);
+}
+
+.decoding-flow-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.9rem 0.2rem;
+  margin: 0;
+  padding: clamp(0.65rem, 2vw, 1rem);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--surface-muted);
+  list-style: none;
+}
+
+.decoding-flow-word {
+  flex: 0 0 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding-inline: 0.55rem;
+  border-inline-start: 1px solid var(--line-strong);
+  overflow-wrap: anywhere;
+}
+
+.decoding-flow-word dl {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.decoding-flow-word dt {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.decoding-flow-word dd {
+  margin: 0;
+}
+
+.decoding-flow-hanzi {
+  font-family: var(--han-font);
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
+  font-weight: 500;
+}
+
+.decoding-flow-gloss {
+  font-size: 0.9375rem;
+  font-weight: 550;
+}
+
+.decoding-flow-reading {
+  color: var(--muted);
+  font-size: 0.875rem;
+}

@@ -1,0 +1,44 @@
+.passive-listening-panel {
+  display: grid;
+  gap: 0.85rem;
+  padding: var(--card-inset);
+}
+
+.passive-listening-panel h2 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.passive-listening-panel p {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.passive-listening-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.passive-listening-queue {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passive-listening-queue li {
+  padding-block: 0.5rem;
+  border-block-start: 1px solid var(--line);
+  font-family: var(--han-font);
+  line-height: 1.5;
+}
+
+.passive-listening-stop {
+  flex: none;
+  margin-inline-start: auto;
+  font-size: 0.875rem;
+}

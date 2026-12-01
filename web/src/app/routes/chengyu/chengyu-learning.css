@@ -1,0 +1,95 @@
+.chengyu-learning {
+  display: grid;
+  gap: 0.85rem;
+  min-inline-size: 0;
+  max-inline-size: 54rem;
+  margin-inline: auto;
+}
+
+.chengyu-learning .chengyu-learning-header {
+  margin-inline: 0;
+  margin-block-end: 0.45rem;
+}
+
+.chengyu-learning .chengyu-learning-header h1 {
+  font-size: clamp(1.7rem, 4.7vw, 3rem);
+}
+
+.chengyu-learning-back,
+.chengyu-learning-listening-trigger,
+.chengyu-learning-navigation .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+}
+
+.chengyu-learning-back,
+.chengyu-learning-listening-trigger {
+  padding-inline: 0.45rem;
+  background: transparent;
+  color: var(--muted);
+}
+
+.chengyu-learning-back:hover,
+.chengyu-learning-listening-trigger:hover {
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+
+.chengyu-learning-card .card-header {
+  padding-block: 0.95rem 0.7rem;
+}
+
+.chengyu-learning-navigation {
+  gap: 0.45rem;
+}
+
+.chengyu-learning-navigation .button {
+  padding-inline: 0.68rem;
+}
+
+.chengyu-learning-listening {
+  margin-inline: 0.15rem;
+}
+
+.chengyu-learning-chevron {
+  inline-size: 0.42rem;
+  block-size: 0.42rem;
+  margin-inline-start: 0.1rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-0.1rem) rotate(45deg);
+}
+
+.chengyu-learning-listening-trigger[aria-expanded='true'] .chengyu-learning-chevron {
+  transform: translateY(0.08rem) rotate(225deg);
+}
+
+.chengyu-learning-listening [data-slot='collapsible-panel'] {
+  padding: 0.5rem var(--card-inset);
+  border-block-start: 1px solid var(--line);
+}
+
+.chengyu-learning-listening .passive-listening-panel {
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (max-width: 36rem) {
+  .chengyu-learning .chengyu-learning-header {
+    row-gap: 0.2rem;
+  }
+}
+
+@media (max-width: 24rem) {
+  .chengyu-learning .chengyu-learning-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .chengyu-learning .chengyu-learning-header .chengyu-learning-back {
+    padding-inline: 0.3rem;
+  }
+}

@@ -1,7 +1,7 @@
 import { Button } from '@ui-sdk/react/button';
 import { useEffect, useRef, useState } from 'react';
 
-export function PronunciationButton({ src }: { src: string }) {
+export function PronunciationButton({ src, label = 'Anhören' }: { src: string; label?: string }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [failed, setFailed] = useState(false);
 
@@ -29,7 +29,7 @@ export function PronunciationButton({ src }: { src: string }) {
   return (
     <div className="pronunciation-control">
       <Button className="button button-outline" type="button" onClick={() => void play()}>
-        Anhören
+        {label}
       </Button>
       <audio ref={audioRef} src={src} preload="none" onError={() => setFailed(true)} />
       {failed && <p role="alert">Die Aussprache konnte nicht abgespielt werden.</p>}

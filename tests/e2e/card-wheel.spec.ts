@@ -103,7 +103,7 @@ test('scrubs the number cards and snaps the selected number to the center', asyn
   await expect(selected).toContainText('二');
   await expectCentered(wheel);
   await expect(page.getByRole('heading', { name: '2', exact: true })).toBeVisible();
-  await expect(page.locator('audio')).toHaveAttribute('src', '/audio/numbers/openrouter-2.mp3');
+  await expect(page.locator('audio[src]')).toHaveAttribute('src', '/audio/numbers/openrouter-2.mp3');
 
   await page.getByRole('button', { name: 'Weiter', exact: true }).click();
   await expect(character).toHaveText('三');
@@ -128,7 +128,7 @@ test('advances one card at a time even with large mouse-wheel input', async ({ p
   await expect(selected).toHaveText('二');
   await expectCentered(wheel);
   await expect(page.getByRole('heading', { name: '2', exact: true })).toBeVisible();
-  await expect(page.locator('audio')).toHaveAttribute('src', '/audio/numbers/openrouter-2.mp3');
+  await expect(page.locator('audio[src]')).toHaveAttribute('src', '/audio/numbers/openrouter-2.mp3');
 
   await page.mouse.wheel(0, -1200);
   await expect(character).toHaveText('一');

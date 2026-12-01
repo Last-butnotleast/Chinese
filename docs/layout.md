@@ -18,7 +18,9 @@ Keep domain rules independent of the database runtime. Put SpacetimeDB types, ta
 - `web/src/domains/radicals/data/` subscribes to the catalog using generated bindings.
 - `web/src/domains/radicals/ui/` renders radical cards. Their audio and attribution are in `web/public/audio/radicals/`.
 - `web/src/domains/numbers/` defines the numbers catalog, checks number answers, and renders the cards. Their audio and attribution are in `web/public/audio/numbers/`.
-- `web/src/shared/ui/` holds the pronunciation control and the card wheel used by both lessons.
+- `web/src/domains/chengyu/` holds the ten idioms, their source notes, and their word-by-word readings and glosses. The idiom and example views share the renderer for aligning Hanzi, Pinyin, Wade–Giles, and German glosses. The Chengyu route uses the shared session flow with a choice of three answers. Audio is in `web/public/audio/chengyu/`.
+- The Chengyu route keeps the sentence playback rate across cards. Estimated word starts drive the marker and seek position for audio in `web/public/audio/chengyu/sentences/`. Word preview plays an isolated recording from `web/public/audio/chengyu/words/`, using the sentence ID and the 1-based position in its decoding array. The passive listening provider lives at the router root so marked sentences can repeat while the user changes lessons.
+- `web/src/shared/ui/` holds the pronunciation control and the card wheel used across lessons.
 - `web/src/infrastructure/` holds connection lifecycle code.
 - `tests/e2e/` exercises the browser and database together.
 

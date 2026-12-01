@@ -1,0 +1,120 @@
+.sentence-timeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.65rem 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sentence-timeline-word {
+  position: relative;
+  display: flex;
+  max-inline-size: 100%;
+  min-inline-size: min(2.75rem, 100%);
+}
+
+.sentence-timeline-word + .sentence-timeline-word::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.7rem 0.35rem;
+  inset-inline-start: -0.125rem;
+  border-inline-start: 1px solid var(--line);
+  pointer-events: none;
+}
+
+.sentence-timeline-play {
+  --word-inset: clamp(0.5rem, 1.6vw, 0.95rem);
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  min-block-size: 2.75rem;
+  min-inline-size: 0;
+  inline-size: 100%;
+  padding: 0.62rem var(--word-inset) 0.55rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--ink);
+  text-align: start;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color 140ms ease-out;
+}
+
+@media (hover: hover) {
+  .sentence-timeline-play:hover {
+    background: var(--surface-muted);
+  }
+}
+
+.sentence-timeline-play:active {
+  background: var(--surface-muted);
+}
+
+.sentence-timeline-word[data-start] .sentence-timeline-play::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.15rem;
+  inset-inline-start: var(--word-inset);
+  inline-size: 0.52rem;
+  block-size: 0.32rem;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.sentence-timeline-word[data-active] .sentence-timeline-play {
+  background: var(--accent-soft);
+}
+
+.sentence-timeline-word[data-active] .sentence-timeline-hanzi {
+  color: var(--accent-hover);
+}
+
+.sentence-timeline[data-picking-start] .sentence-timeline-hanzi {
+  text-decoration: underline dotted var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.sentence-timeline-hanzi {
+  font-family: var(--han-font);
+  font-size: clamp(1.7rem, 4vw, 2.55rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.sentence-timeline-readings {
+  display: grid;
+  gap: 0.14rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.sentence-timeline-readings [lang='zh-Latn-wadegile'] {
+  font-size: 0.8125rem;
+}
+
+.sentence-timeline-gloss {
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.sentence-timeline-start-description {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sentence-timeline-play {
+    transition: none;
+  }
+}

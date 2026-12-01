@@ -13,11 +13,12 @@ export const studyOrderOptions: readonly StudyOption<StudyOrder>[] = [
 type StudyOptionsProps<Value extends string> = {
   label: string;
   options: readonly StudyOption<Value>[];
-  value: Value;
+  value: Value | null;
+  optionLang?: string;
   onChange: (value: Value) => void;
 };
 
-export function StudyOptions<Value extends string>({ label, options, value, onChange }: StudyOptionsProps<Value>) {
+export function StudyOptions<Value extends string>({ label, options, value, optionLang, onChange }: StudyOptionsProps<Value>) {
   const labelId = useId();
 
   return (
@@ -32,7 +33,7 @@ export function StudyOptions<Value extends string>({ label, options, value, onCh
         }}
       >
         {options.map((option) => (
-          <Radio className="study-order" key={option.value} value={option.value}>
+          <Radio className="study-order" key={option.value} value={option.value} lang={optionLang}>
             <span className="study-order-icon" aria-hidden="true">
               <RadioIndicator className="study-order-indicator" />
             </span>

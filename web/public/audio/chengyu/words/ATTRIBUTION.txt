@@ -1,0 +1,11 @@
+Mandarin word audio for the ten Chengyu example sentences
+
+The filenames identify the Chengyu card and the one-based word position in
+that card's example decoding. Identical words with the same pronunciation
+share the same recording. Each recording contains one standalone reading.
+
+The audio was generated through OpenRouter with Gemini 3.8 Flash TTS
+(google/gemini-3.8-flash-tts) and the stock Kore voice.
+https://openrouter.ai/google/gemini-3.8-flash-tts
+
+Leading and trailing pauses were shortened and speech levels were balanced.

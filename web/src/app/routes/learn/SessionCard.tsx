@@ -3,6 +3,7 @@ import { Field, FieldLabel } from '@ui-sdk/react/field';
 import { Input } from '@ui-sdk/react/input';
 import { Progress, ProgressIndicator, ProgressTrack } from '@ui-sdk/react/progress';
 import { useEffect, useRef, type ReactNode } from 'react';
+import { StudyOptions, type StudyOption } from './StudyOptions';
 import type { SessionResult } from './session.store';
 
 type SessionProgressProps = {
@@ -46,11 +47,21 @@ export function SessionProgress({ total, answered, correct, wrong }: SessionProg
 
 export type SessionCardContent = {
   id: number;
-  character: string;
   solution: ReactNode;
-  audio?: ReactNode;
-  testId: string;
-};
+} & (
+  | {
+    mode?: 'written';
+    character: string;
+    audio?: ReactNode;
+    testId: string;
+  }
+  | {
+    mode: 'choice';
+    situation: string;
+    choices: readonly StudyOption<string>[];
+    explanation: string;
+  }
+);
 
 type SessionCardProps = {
   card: SessionCardContent;
@@ -77,14 +88,16 @@ export function SessionCard({
   onSubmit,
   onNext,
 }: SessionCardProps) {
-  const { id, character, solution, audio, testId } = card;
+  const { id, solution } = card;
+  const choiceCard = card.mode === 'choice';
+  const situationText = useRef<HTMLParagraphElement>(null);
   const answerInput = useRef<HTMLInputElement>(null);
   const actionButton = useRef<HTMLButtonElement>(null);
   const nextLabel = position === total ? 'Session abschließen' : 'Weiter';
 
   useEffect(() => {
     if (result) actionButton.current?.focus();
-    else answerInput.current?.focus();
+    else (answerInput.current ?? situationText.current)?.focus();
   }, [id, result]);
 
   return (
@@ -92,15 +105,19 @@ export function SessionCard({
       <header className="card-header">
         <p className="card-position">Karte {position} von {total}</p>
       </header>
-      <div className="session-card-prompt">
-        <p
-          className="radical-character"
-          lang="zh-Hant"
-          data-testid={testId}
-        >
-          {character}
-        </p>
-        {audio}
+      <div className={choiceCard ? 'session-card-prompt session-choice-prompt' : 'session-card-prompt'}>
+        {choiceCard ? (
+          <p ref={situationText} tabIndex={-1} className="session-choice-situation" data-testid="chengyu-situation">
+            {card.situation}
+          </p>
+        ) : (
+          <>
+            <p className="radical-character" lang="zh-Hant" data-testid={card.testId}>
+              {card.character}
+            </p>
+            {card.audio}
+          </>
+        )}
       </div>
 
       <form
@@ -118,7 +135,16 @@ export function SessionCard({
                 {result.correct ? 'Richtig!' : 'Nicht richtig'}
               </p>
               <p>{solutionPrefix} <strong>{solution}</strong>.</p>
+              {choiceCard && <p>{card.explanation}</p>}
             </div>
+          ) : choiceCard ? (
+            <StudyOptions
+              label={answerLabel}
+              options={card.choices}
+              value={answer || null}
+              optionLang="zh-Hans"
+              onChange={onAnswerChange}
+            />
           ) : (
             <Field className="session-field">
               <FieldLabel>{answerLabel}</FieldLabel>

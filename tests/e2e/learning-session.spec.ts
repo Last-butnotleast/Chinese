@@ -112,7 +112,7 @@ test('plays the bundled Mandarin audio on a learning card and in a session', asy
   await page.getByRole('button', { name: 'Anhören', exact: true }).click();
   expect((await browseAudio).ok()).toBe(true);
   await expect.poll(() =>
-    page.locator('audio').evaluate((element: HTMLAudioElement) => element.duration),
+    page.locator('audio[src]').evaluate((element: HTMLAudioElement) => element.duration),
   ).toBeGreaterThan(0);
 
   await startLessonSetup(page);
@@ -123,6 +123,6 @@ test('plays the bundled Mandarin audio on a learning card and in a session', asy
   await page.getByRole('button', { name: 'Anhören', exact: true }).click();
   expect((await sessionAudio).ok()).toBe(true);
   await expect.poll(() =>
-    page.locator('audio').evaluate((element: HTMLAudioElement) => element.duration),
+    page.locator('audio[src]').evaluate((element: HTMLAudioElement) => element.duration),
   ).toBeGreaterThan(0);
 });

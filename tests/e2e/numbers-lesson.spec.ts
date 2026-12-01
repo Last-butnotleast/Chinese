@@ -162,7 +162,7 @@ test('plays the bundled number audio on a card and in a range session', async ({
   await page.getByRole('button', { name: 'Anhören', exact: true }).click();
   expect((await firstClip).ok()).toBe(true);
   await expect.poll(() =>
-    page.locator('audio').evaluate((element: HTMLAudioElement) => element.currentTime),
+    page.locator('audio[src]').evaluate((element: HTMLAudioElement) => element.currentTime),
   ).toBeGreaterThan(0);
 
   await startLessonSetup(page);
@@ -177,6 +177,6 @@ test('plays the bundled number audio on a card and in a range session', async ({
   await page.getByRole('button', { name: 'Anhören', exact: true }).click();
   expect((await hundredClip).ok()).toBe(true);
   await expect.poll(() =>
-    page.locator('audio').evaluate((element: HTMLAudioElement) => element.currentTime),
+    page.locator('audio[src]').evaluate((element: HTMLAudioElement) => element.currentTime),
   ).toBeGreaterThan(0);
 });

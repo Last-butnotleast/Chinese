@@ -8,6 +8,7 @@ import { createSessionStore, sessionProgress } from './session.store';
 
 type LearningSessionProps<Card, Order extends string> = {
   cards: readonly Card[];
+  prepareCards?: (cards: readonly Card[]) => readonly Card[];
   describeCard: (card: Card) => SessionCardContent;
   acceptsAnswer: (card: Card, answer: string) => boolean;
   ordering?: {
@@ -23,6 +24,7 @@ type LearningSessionProps<Card, Order extends string> = {
 
 export function LearningSession<Card, Order extends string>({
   cards,
+  prepareCards,
   describeCard,
   acceptsAnswer,
   ordering,
@@ -69,7 +71,10 @@ export function LearningSession<Card, Order extends string>({
           onModeChange={(mode) => session.trigger.chooseMode({ mode })}
           onRangeChange={(from, to) => session.trigger.setRange({ from, to })}
           onCountChange={(count) => session.trigger.setCount({ count })}
-          onStart={() => session.trigger.start({ cards: ordering && order !== null ? ordering.sort(cards, order) : cards })}
+          onStart={() => {
+            const orderedCards = ordering && order !== null ? ordering.sort(cards, order) : cards;
+            session.trigger.start({ cards: prepareCards ? prepareCards(orderedCards) : orderedCards });
+          }}
         />
       ) : isFinished ? (
         <div className="learning-card session-summary">

@@ -10,6 +10,7 @@ import {
   DrawerTrigger,
 } from '@ui-sdk/react/drawer';
 import { useRef, useState, type ReactNode } from 'react';
+import { PassiveListeningStatus } from '../../domains/chengyu';
 import './lesson-navigation.css';
 
 type Props = {
@@ -41,49 +42,60 @@ export function LessonLayout({ children, onStartSession, startSessionDisabled }:
             <span className="brand-mark" lang="zh-Hans" aria-hidden="true">中</span>
             Chinesisch
           </span>
-          <Drawer side="left" controller={menu} onOpenChangeComplete={finishMenuTransition}>
-            <DrawerTrigger className="lesson-menu-button" aria-label="Menü öffnen">
-              <span className="lesson-menu-icon" aria-hidden="true" />
-            </DrawerTrigger>
-            <DrawerBackdrop className="lesson-drawer-backdrop" />
-            <DrawerContent className="lesson-drawer">
-              <div className="lesson-drawer-header">
-                <DrawerTitle className="lesson-drawer-title">Lektionen</DrawerTitle>
-                <DrawerClose className="lesson-menu-button" aria-label="Menü schließen">
-                  <span className="lesson-close-icon" aria-hidden="true" />
-                </DrawerClose>
-              </div>
-              <nav className="lesson-nav" aria-label="Lektionen">
-                <Link
-                  to="/"
-                  className="lesson-link"
-                  activeOptions={{ exact: true }}
-                  onClick={() => menu.close()}
-                >
-                  Radikale
-                </Link>
-                <Link
-                  to="/zahlen"
-                  className="lesson-link"
-                  activeOptions={{ exact: true }}
-                  onClick={() => menu.close()}
-                >
-                  Zahlen
-                </Link>
-              </nav>
-              {onStartSession && (
-                <div className="lesson-drawer-actions">
-                  <Button
-                    className="button button-outline"
-                    disabled={startSessionDisabled}
-                    onClick={startSession}
-                  >
-                    Lernsession starten
-                  </Button>
+          <div className="site-header-actions">
+            <PassiveListeningStatus />
+            <Drawer side="left" controller={menu} onOpenChangeComplete={finishMenuTransition}>
+              <DrawerTrigger className="lesson-menu-button" aria-label="Menü öffnen">
+                <span className="lesson-menu-icon" aria-hidden="true" />
+              </DrawerTrigger>
+              <DrawerBackdrop className="lesson-drawer-backdrop" />
+              <DrawerContent className="lesson-drawer">
+                <div className="lesson-drawer-header">
+                  <DrawerTitle className="lesson-drawer-title">Lektionen</DrawerTitle>
+                  <DrawerClose className="lesson-menu-button" aria-label="Menü schließen">
+                    <span className="lesson-close-icon" aria-hidden="true" />
+                  </DrawerClose>
                 </div>
-              )}
-            </DrawerContent>
-          </Drawer>
+                <nav className="lesson-nav" aria-label="Lektionen">
+                  <Link
+                    to="/"
+                    className="lesson-link"
+                    activeOptions={{ exact: true }}
+                    onClick={() => menu.close()}
+                  >
+                    Radikale
+                  </Link>
+                  <Link
+                    to="/zahlen"
+                    className="lesson-link"
+                    activeOptions={{ exact: true }}
+                    onClick={() => menu.close()}
+                  >
+                    Zahlen
+                  </Link>
+                  <Link
+                    to="/chengyu"
+                    className="lesson-link"
+                    activeOptions={{ exact: true }}
+                    onClick={() => menu.close()}
+                  >
+                    Chengyu
+                  </Link>
+                </nav>
+                {onStartSession && (
+                  <div className="lesson-drawer-actions">
+                    <Button
+                      className="button button-outline"
+                      disabled={startSessionDisabled}
+                      onClick={startSession}
+                    >
+                      Lernsession starten
+                    </Button>
+                  </div>
+                )}
+              </DrawerContent>
+            </Drawer>
+          </div>
         </div>
       </header>
       {children}
