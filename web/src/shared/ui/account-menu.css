@@ -1,0 +1,138 @@
+.account-menu {
+  display: grid;
+  gap: 0.26rem;
+  min-inline-size: 0;
+  max-inline-size: 13rem;
+}
+
+.account-menu-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.account-menu-trigger:hover {
+  background: var(--surface-muted);
+}
+
+.account-menu-trigger-signed-in {
+  justify-content: space-between;
+  border-color: var(--accent-soft);
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
+.account-menu-trigger-signed-in:hover,
+.account-menu-trigger-signed-in[aria-expanded='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.account-menu-trigger[data-pending] {
+  cursor: progress;
+}
+
+.account-menu-name {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-menu-chevron {
+  flex: none;
+  inline-size: 0.44rem;
+  block-size: 0.44rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-0.1rem) rotate(45deg);
+}
+
+.account-menu-popup {
+  min-inline-size: 10rem;
+  max-inline-size: min(16rem, calc(100vw - 1.5rem));
+  max-block-size: var(--available-height);
+  padding: 0.28rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.72rem;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 0.5rem 1.2rem rgb(35 30 26 / 10%);
+}
+
+.account-menu-full-name {
+  padding: 0.45rem 0.6rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.account-menu-item {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.account-menu-item[data-highlighted] {
+  background: var(--surface-muted);
+}
+
+.account-menu-error {
+  color: var(--accent-hover);
+  font-size: 0.75rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.account-menu-checking {
+  place-items: center;
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+}
+
+.account-menu-spinner {
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  border: 2px solid var(--line);
+  border-block-start-color: var(--accent);
+  border-radius: 50%;
+  animation: account-menu-spin 750ms linear infinite;
+}
+
+.account-menu-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes account-menu-spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-menu-spinner {
+    animation: none;
+  }
+}

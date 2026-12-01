@@ -40,6 +40,31 @@ SPACETIME_DATA_DIR=.spacetime/radicals-preview \
   SPACETIME_DEV_PORT=3002 VITE_PORT=5175 npm start
 ```
 
+## Optionale Anmeldung mit Keycloak
+
+Ohne Keycloak-Konfiguration öffnet sich die App im Gastmodus. Für die lokale Anmeldung kannst du einen getrennten Keycloak mit Docker Compose starten. Gib das Bootstrap-Admin-Passwort verdeckt ein und verwende ein eigenes Passwort für den Admin-Zugang.
+
+```bash
+read -rs -p 'Keycloak-Admin-Passwort: ' KC_BOOTSTRAP_ADMIN_PASSWORD
+printf '\n'
+export KC_BOOTSTRAP_ADMIN_PASSWORD
+docker compose -f infra/keycloak/compose.yml up -d
+```
+
+Öffne die [Keycloak-Admin-Konsole](http://127.0.0.1:8080/admin/) und melde dich mit `admin` und dem eingegebenen Passwort an. Wähle den Realm `chinese` aus. Unter **Users → Add user** trägst du eine eindeutige E-Mail-Adresse und den Anzeigenamen ein. Vor- und Nachname sind optional. Öffne anschließend **Credentials → Set password** und setze das Passwort des neuen Kontos. Schalte **Temporary** aus, wenn die Person das Passwort beim ersten Login direkt verwenden soll.
+
+Aktiviere die Anmeldung für den lokalen App-Start mit den folgenden Umgebungsvariablen. Alternativ kannst du sie in der ignorierten Datei `web/.env.local` hinterlegen. Die Angaben zum öffentlichen Client enthalten keine Zugangsdaten.
+
+```sh
+VITE_KEYCLOAK_URL=http://127.0.0.1:8080 \
+  VITE_KEYCLOAK_REALM=chinese \
+  VITE_KEYCLOAK_CLIENT_ID=chinese-web npm start
+```
+
+Öffne die App über `http://127.0.0.1:5174`. Der [Realm-Import](infra/keycloak/chinese-realm.json) erlaubt diese Origin und die beiden Anmeldepfade `/auth/callback` und `/silent-check-sso.html`. Die Abmeldung kehrt über `/auth/callback` zurück. Bei anderem App-Host oder -Port trägst du die entsprechenden vollständigen URLs am Client ein.
+
+Der lokale Keycloak speichert Konten in einem eigenen Docker-Volume. Er importiert den Realm beim ersten Start. Mit `KEYCLOAK_PORT` kannst du den lokalen Keycloak-Port ändern und `VITE_KEYCLOAK_URL` entsprechend setzen. Verwende für einen produktiven Keycloak den Produktionsmodus und HTTPS. Hinterlege die exakte HTTPS-Origin und die passenden Rücksprung-URLs am Client. [Keycloak im Container](https://www.keycloak.org/server/containers) · [Keycloak für Produktion konfigurieren](https://www.keycloak.org/server/configuration-production)
+
 ## Entwicklung
 
 Der [Layout-Leitfaden](docs/layout.md) beschreibt die Grenzen zwischen Katalog, SpacetimeDB und Lernansicht.
@@ -53,3 +78,5 @@ Der [Layout-Leitfaden](docs/layout.md) beschreibt die Grenzen zwischen Katalog, 
 | `npm run test:e2e` | Isolierten lokalen Stack und Chromium-Browsertests starten |
 
 Installiere Chromium für Playwright einmalig mit `npx playwright install chromium`. Läuft bereits ein Dev-Stack aus diesem Checkout, verwende für die Browsertests eine separate Kopie.
+
+Die [Keycloak-Browsertests](tests/e2e/keycloak.spec.ts) werden mit der oben beschriebenen Keycloak-Konfiguration sowie `KEYCLOAK_TEST_EMAIL`, `KEYCLOAK_TEST_PASSWORD` und `KEYCLOAK_TEST_DISPLAY_NAME` aktiviert. Verwende dafür einen separaten Test-Realm mit App-Port `5317` in den Rücksprung-URLs und Web Origins sowie einer kurzen Access-Token-Laufzeit, zum Beispiel sechs Sekunden, damit der automatische Refresh im Test sichtbar wird.

@@ -11,6 +11,7 @@ import {
 } from '@ui-sdk/react/drawer';
 import { useRef, useState, type ReactNode } from 'react';
 import { PassiveListeningStatus } from '../../domains/chengyu';
+import { AccountMenu } from '../../shared/ui/AccountMenu';
 import './lesson-navigation.css';
 
 type Props = {
@@ -40,10 +41,11 @@ export function LessonLayout({ children, onStartSession, startSessionDisabled }:
         <div className="site-header-inner">
           <span className="brand">
             <span className="brand-mark" lang="zh-Hans" aria-hidden="true">中</span>
-            Chinesisch
+            <span className="brand-wordmark">Chinesisch</span>
           </span>
           <div className="site-header-actions">
             <PassiveListeningStatus />
+            <AccountMenu />
             <Drawer side="left" controller={menu} onOpenChangeComplete={finishMenuTransition}>
               <DrawerTrigger className="lesson-menu-button" aria-label="Menü öffnen">
                 <span className="lesson-menu-icon" aria-hidden="true" />

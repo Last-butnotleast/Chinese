@@ -17,11 +17,13 @@
 .site-header-actions {
   display: flex;
   align-items: center;
+  min-inline-size: 0;
   gap: clamp(0.35rem, 2vw, 0.75rem);
 }
 
 .brand {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 0.6rem;
   font-size: 0.95rem;
@@ -175,5 +177,16 @@
 @media (max-width: 46rem) {
   .site-header-inner {
     min-height: 3.5rem;
+  }
+}
+
+@media (max-width: 24rem) {
+  .site-header-inner:has(.account-menu):has(.passive-listening-stop) .brand-wordmark {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

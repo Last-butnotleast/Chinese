@@ -13,7 +13,7 @@ Keep domain rules independent of the database runtime. Put SpacetimeDB types, ta
 
 ## Browser
 
-- `web/src/app/bootstrap/` initializes the connection and React providers.
+- `web/src/app/bootstrap/` initializes the connection and React providers. Keycloak callback processing completes before the router starts. On other routes the optional auth check runs alongside the public app.
 - `web/src/app/routes/` holds routes and their XState Store interaction state.
 - `web/src/domains/radicals/data/` subscribes to the catalog using generated bindings.
 - `web/src/domains/radicals/ui/` renders radical cards. Their audio and attribution are in `web/public/audio/radicals/`.
@@ -21,7 +21,7 @@ Keep domain rules independent of the database runtime. Put SpacetimeDB types, ta
 - `web/src/domains/chengyu/` holds the ten idioms, their source notes, and their word-by-word readings and glosses. The idiom and example views share the renderer for aligning Hanzi, Pinyin, Wade–Giles, and German glosses. The Chengyu route uses the shared session flow with a choice of three answers. Audio is in `web/public/audio/chengyu/`.
 - The Chengyu route keeps the sentence playback rate across cards. Estimated word starts drive the marker and seek position for audio in `web/public/audio/chengyu/sentences/`. Word preview plays an isolated recording from `web/public/audio/chengyu/words/`, using the sentence ID and the 1-based position in its decoding array. The passive listening provider lives at the router root so marked sentences can repeat while the user changes lessons.
 - `web/src/shared/ui/` holds the pronunciation control and the card wheel used across lessons.
-- `web/src/infrastructure/` holds connection lifecycle code.
+- `web/src/infrastructure/` holds connection lifecycle code. `auth/` owns the Keycloak browser session independently of the public SpacetimeDB connection.
 - `tests/e2e/` exercises the browser and database together.
 
 Interactive controls use [Vercel UI SDK for React](https://ui-sdk.dev/docs/react/components), with styling in `web/src/app/styles.css`.

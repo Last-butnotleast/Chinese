@@ -3,22 +3,32 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from '@tanstack/react-router';
 import { SpacetimeDBProvider } from 'spacetimedb/react';
+import { AuthProvider } from '../../infrastructure/auth/AuthProvider';
+import { createAuthRuntime, isAuthCallback } from '../../infrastructure/auth/runtime';
 import { createLearningRouter } from '../routing/create-learning-router';
 import { createSpacetimeRuntime } from '../../infrastructure/spacetime/runtime';
 import '../styles.css';
 
-export function mountApp(container: HTMLElement) {
+export async function mountApp(container: HTMLElement) {
   const root = createRoot(container);
 
   try {
+    const callback = isAuthCallback();
+    const auth = createAuthRuntime();
+    const initialization = auth.initialize();
+    // Keycloak may update the URL while processing a login or logout callback.
+    if (callback) await initialization;
+
     const { connectionBuilder, connectionRecovery } = createSpacetimeRuntime();
     const router = createLearningRouter(connectionRecovery);
 
     root.render(
       <StrictMode>
-        <SpacetimeDBProvider connectionBuilder={connectionBuilder}>
-          <RouterProvider router={router} />
-        </SpacetimeDBProvider>
+        <AuthProvider runtime={auth}>
+          <SpacetimeDBProvider connectionBuilder={connectionBuilder}>
+            <RouterProvider router={router} />
+          </SpacetimeDBProvider>
+        </AuthProvider>
       </StrictMode>,
     );
   } catch (error) {
